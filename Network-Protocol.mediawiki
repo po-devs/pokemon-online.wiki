@@ -4,8 +4,8 @@ The network protocol is all you really need to know if you want to create your o
 
 PO uses binary through '''TCP''' to network thing, serializing data following the Qt specification: http://doc.qt.nokia.com/latest/datastreamformat.html. The only difference is strings being transferred in UTF-8 rather than UTF-16.
 
-==Packet Format==
-===Format Description===
+# Packet Format
+## Format Description
 * 2 bytes for the packet length ''l''. First byte is ''l''/256, second byte is ''l'' modulo 256
 * 1 byte to tell which command it is (like SendMessage, BattleStarted, ...)
 * ''l''-1 bytes of data, serialized with Qt's approach
@@ -14,7 +14,7 @@ You probably noticed that the maximum length you can specify is 0xFFFF. However 
 
 Also, when data is missing in the protocol, Pokémon Online assumes the default value for them. That means that when name, info, winmessage and losemessage are expected, you can send only your name and the 3 other strings will be defaulted blank (""). This is useful to know if you only want to write a minimal client.
 
-===Flags===
+## Flags
 Flags are a series of bytes indicating boolean values. <br>
 The first boolean value will be encoded on the Least Significant Bit (byte & 0x01), and so on, until the 7th bit (01000000).  The 8th and Most Significant Bit is used to tell if another byte of flags is coming up, it should never be used to store a boolean value. This is in case protocol evolves and more flags are needed in the future. If you expect more flags when receiving but get a 0 for the MSB, assume all remaining flags to be 0.
 
@@ -24,7 +24,7 @@ Flags can be used in two ways: to specify how the rest of the message will go or
 
 The message the client would send would look like: <Login Command><Protocol Version Info><format flags: 0x00 if no channel is speficied, 0x01 if a channel is specified><player name><? If channel flag, channel name to join, else nothing?><other info....>
 
-===Version Control===
+## Version Control
 The current version number of the protocol as of now is '''0''', and the subversion is '''0''' too.
 
 The protocol version number is supposed to increase if and if only either:
@@ -55,7 +55,7 @@ the version number changes to what's possible: old client will ignore the conten
 if the version is too high for them, so if there's a way they can still make sense of the data we should avoid
 increasing the version number.
 
-===Example Packet===
+## Example Packet
 Login command is 1.
 
 Basically when you log in you send a lot of info (team etc.) but what's only needed is the protocol version and  your name, which is in a string. Strings are serialized with 4 bytes indicating the number of bytes to follow, and then the string in UTF-8. There is a flag argument needed before the name, but if we set it to 0 it says we log in with the minimal information.
@@ -75,7 +75,7 @@ The final byte per byte would be:
 
 [0 18] [1] [0 0] [0] [0 0 0 11] ['p' 'o' 'w' 'e' 'r' 's' 'u' 'r' 'g' 'e' '2']
 
-==Packet Types==
+# Packet Types
 *ZipCommand
 **'''Format:''' <contentsType: uint8><deflated data>
 ***If contentsType is 0, means that the data is a single deflated packet: 1 byte for the command, the rest for the data, however long that data is.
@@ -202,21 +202,21 @@ The final byte per byte would be:
 *ServerListEnd
 **'''Registry->Client:''' <no data> - Notifies the client that all the server list was sent
 
-==Data Structures==
+# Data Structures
 
-===TrainerInfo===
+## TrainerInfo
 TrainerInfo is [[{{PAGENAME}}#Version Control|version controlled]].
 
 '''Format:''' <Network Flags><avatar: uint16><info: string><?<winning message: string><losing message: string><Tie message: string>?><br/>
 '''Network Flags:''' hasBattleMessages
 
-===Team===
+## Team
 Team is [[{{PAGENAME}}#Version Control|version controlled]].
 
 '''Format:''' <NetworkFlags><? defaultTier: string ?><teamGen:{{anc|generation}}><? numberOfPokemon:uint8?><pokes:{{anc|PokePersonal}}*hasNumberOfPokemon?numberOfPokemon:6><br/>
 '''Network Flags:''' hasDefaultTier, hasNumberOfPokemon
 
-===PokePersonal===
+## PokePersonal
 PokePersonal is [[{{PAGENAME}}#Version Control|version controlled]].
 
 '''Format:''' <Network flags><? gen: {{anc|generation}} ?><num:{{anc|pokeid}}><level:uint8><Data flags><? nick:string ?><# item:uint16 #><# ability:uint16 #><# nature:uint8 #><# gender:uint8 #><#? happiness:uint8 ?#>< <? pp ups: uint8 ?><move: uint16>*4 ><EV: uint8*6><? IV: uint8*6 ?><br>
@@ -227,11 +227,11 @@ Note that tags marked with # are definitely not present when they are too recent
 
 The gen data shouldn't be necessary and the official client won't use them: They are already specified in the team. However, we never know about the future, maybe one day we will need to send a pokemon individually to the server.
 
-===pokeid===
+## pokeid
 <num:uint16><formeNum:uint8><br>
 For example, Shaymin-S has num = 492 and formeNum = 1, and pokemons without formes have formeNum = 0.
 
-===PlayerInfo===
+## PlayerInfo
 PlayerInfo is [[{{PAGENAME}}#Version Control|version controlled]].
 
 '''Format:'''<id:uint32><Network Flags><avatar:uint16><name:string><info:string><auth:int8><numberOfTiers:uint8><(<tier:string><gen:{{anc|generation}}><? pokemons:{{anc|pokeid}}*6 ?><? rating:int16 ?>)*numberOfTiers><color:QColor><state:uint8><br>
@@ -254,7 +254,7 @@ Flags are added up from the following array:
 |4
 |}
 
-===ChallengeInfo===
+## ChallengeInfo
 <description:uint8><playerId:int32><team:uint8><clauses:uint32><[[{{PAGENAME}}#Battle_Mode|battleMode]]:uint8><br>
 Description tells what kind of information is sent:
 {| border="1"
@@ -315,7 +315,7 @@ Clauses are added up from the following array:
 |256
 |}
 
-===Battle Mode===
+## Battle Mode
 {| border="1"
 ! Mode
 ! number
@@ -333,7 +333,7 @@ Clauses are added up from the following array:
 |3
 |}
 
-===Battle Result===
+## Battle Result
 {| border="1"
 ! Result
 ! number
@@ -351,22 +351,22 @@ Clauses are added up from the following array:
 |3
 |}
 
-===BattleConfiguration===
+## BattleConfiguration
 '''Format:''' <Network Flags><Data Flags><gen: {{anc|generation}}><[[{{PAGENAME}}#Battle_Mode|battleMode]]:uint8><clauses:uint32><?numberOfIds:uint8?><ids:uint32*hasNumberOfIds?2:numberOfIds><br>
 '''Network Flags:''' hasNumberOfIds<br>
 '''Data Flags:''' isRated
 
-===TeamBattle===
+## TeamBattle
 <pokemons:{{anc|PokeBattle*6}}>
 
-===PokeBattle===
+## PokeBattle
 '''Format:''' <num:{{anc|pokeid><Data Flags><nick:string><totalHP:uint16><HP:uint16><gender: uint8><level: uint8><item: uint16><ability: uint16><happiness: uint8><stats:uint16*5><moves: {{anc|BattleMove}}*4><evs:uint8*6><ivs:uint8*6><br>
 '''Data Flags:''' isShiny
 
-===BattleMove===
+## BattleMove
 <movenum: uint16><PPs: uint8><totalPPs: uint8>
 
-===generation===
+## generation
 <gen: uint8><subgen: uint8>
 
 1-0: Stadium<br>
@@ -381,7 +381,7 @@ Clauses are added up from the following array:
 4-2: DPPt<br>
 5-0: BW<br>
 
-===Reconnect Failure===
+## Reconnect Failure
 In any case, a reconnect failure with wrong identification info or no reconnect data indicates it may be better to stop trying. The only case is the IP subrange, but then you have to change your IP to a closer one.
 {| border="1"
 ! Reason
@@ -400,7 +400,7 @@ In any case, a reconnect failure with wrong identification info or no reconnect 
 |3
 |}
 
-===ProtocolVersion===
+## ProtocolVersion
 '''Format:''' <version number: uint16><subversion number: uint16>
 
 See [[{{PAGENAME}}#Version Control|version control]] for more info.
