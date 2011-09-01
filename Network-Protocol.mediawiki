@@ -357,10 +357,10 @@ Clauses are added up from the following array:
 '''Data Flags:''' isRated
 
 ===TeamBattle===
-&lt;pokemons:[[Network Protocol#wiki-PokeBattle*6|PokeBattle*6]]&gt;
+&lt;pokemons:[[Network Protocol#wiki-PokeBattle|PokeBattle]]*6&gt;
 
 ===PokeBattle===
-'''Format:''' &lt;num:{{anc|pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: [[Network Protocol#wiki-BattleMove|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
+'''Format:''' &lt;num:[[Network Protocol#wiki-pokeid|pokeid]]&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: [[Network Protocol#wiki-BattleMove|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
 '''Data Flags:''' isShiny
 
 ===BattleMove===
