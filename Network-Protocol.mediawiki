@@ -38,7 +38,7 @@ format: &lt;length: 2 bytes&gt;&lt;Version number: 1 byte&gt;&lt;Data: length - 
 The version number of a version controlled datatype is supposed to change only and if only:
 * An backward-incompatibility with the previous version of the protocol is created, that can't be solved with simply adding Network Flags and appending data to packets.
 
-Example on how this should be done from the [[Network Protocol#Team|Team]] format:
+Example on how this should be done from the [[Network Protocol#wiki-Team|Team]] format:
 
 &lt;NetworkFlags&gt;&lt;teamGen:uint8&gt;&lt;pokes:PokePersonal*6&gt; . If we need to add a &lt;mode&gt; argument (several modes for a gen), it would make more
 sense to put it between &lt;teamGen&gt; and &lt;pokes:Personal*6&gt;. Even though we would associate a network flag to it (would we?), as we don't
@@ -82,7 +82,7 @@ The final byte per byte would be:
 ***If contentsType is 1, means that the data represents a group of network packets. Network packets are 2 bytes for length, 1 byte for command and the rest of data, and if the length of a network packet exceeds what 2 bytes can describe then the standard protocol for extended length network packets is applied.
 **'''Note:''' ZipCommand should only be used when the other party supports it.
 *LoginV2
-**'''Client-&gt;Server:''' &lt;Protocol version: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;Network Flags&gt;&lt;? Type of client: string ?&gt;&lt;? Version number of client: uint16 ?&gt;&lt;trainer name: string&gt;&lt;Data flags&gt;&lt;? reconnectBits: byte ?&gt;&lt;? Channel to join: string?&gt;&lt;? Additional channels: QStringList ?&gt;&lt;? Trainer Color: color ?&gt;&lt;? Trainer info: TrainerInfo ?&gt;&lt;? &lt;numberOfTeams: uint8&gt;&lt;team: Team&gt; ?&gt;&lt;? Event specification: flags ?&gt;
+**'''Client-&gt;Server:''' &lt;Protocol version: [[Network Protocol#wiki-ProtocolVersion|ProtocolVersion]]&gt;&lt;Network Flags&gt;&lt;? Type of client: string ?&gt;&lt;? Version number of client: uint16 ?&gt;&lt;trainer name: string&gt;&lt;Data flags&gt;&lt;? reconnectBits: byte ?&gt;&lt;? Channel to join: string?&gt;&lt;? Additional channels: QStringList ?&gt;&lt;? Trainer Color: color ?&gt;&lt;? Trainer info: TrainerInfo ?&gt;&lt;? &lt;numberOfTeams: uint8&gt;&lt;team: Team&gt; ?&gt;&lt;? Event specification: flags ?&gt;
 ***'''Network Flags:''' hasClientType, hasVersionNumber, hasReconnect, hasDefaultChannel, hasAdditionalChannels, hasColor, hasTrainerInfo, hasNewTeam, hasEventSpecification.
 ***'''Data Flags:''' supportsZipCompression, showsTeam, isLadderEnabled, isIdle, wantsIdsWithMessages
 ***'''Event Flags:''' idle events, battle events, player update events, team change events. Player update events would not include the first time a player is seen, and name changes are always team change events.
@@ -91,7 +91,7 @@ The final byte per byte would be:
 ***'''Note:''' If the default channel flag is specified and an empty name is provided for the channel, the server will interpret this as the client not wanting to join any channels
 ***'''Note 2:''' wantsIdsWithMessage is used in all the chat message events, to decide whether or not the client wants a message in the form "Chocobo: Hi my name is chocobo" or &lt;id of chocbo&gt;&lt;"Hi my name is chocobo"&gt;
 *Login
-**'''Server-&gt;Client:''' &lt;Network Flags&gt;&lt;? Reconnect Pass: bytearray?&gt;&lt;info:[[Network Protocol#PlayerInfo|PlayerInfo]]&gt; - Validates login and gives info about yourself (player id, ...)
+**'''Server-&gt;Client:''' &lt;Network Flags&gt;&lt;? Reconnect Pass: bytearray?&gt;&lt;info:[[Network Protocol#wiki-PlayerInfo|PlayerInfo]]&gt; - Validates login and gives info about yourself (player id, ...)
 ***'''Network Flags:''' hasReconnectPass
 ***'''Note:''' When the client requests to be able to reconnect, and the server supports it, the server sends the client a reconnect pass supposedly randomly generated. When the client tries to reconnect, it must provide the same pass in order to prove itself.
 *Logout
@@ -108,25 +108,25 @@ The final byte per byte would be:
 ***'''Data flags:''' isHtml - Requires special permissions from the server too.
 *PlayersList
 **'''Registry-&gt;Client:''' &lt;name:string&gt; &lt;desc:string&gt; &lt;numPlayers:uint16&gt; &lt;ip:string&gt; &lt;maxPlayers:uint16&gt; &lt;port:uint16&gt; - Sends a server and its info to the client. Note: The registry automatically sends the server data when a client connects to its port 5081 (host is pokemon-online.dynalias.net).
-**'''Server-&gt;Client:''' &lt;infos: [[Network Protocol#PlayerInfo|PlayerInfo]]*&gt; - Sends several player infos to the client. When several are sent at the same time, it usually indicates that you are about to join a channel with said players, otherwise the info of a player just updated. This is a good example of when zip compression can be useful.
+**'''Server-&gt;Client:''' &lt;infos: [[Network Protocol#wiki-PlayerInfo|PlayerInfo]]*&gt; - Sends several player infos to the client. When several are sent at the same time, it usually indicates that you are about to join a channel with said players, otherwise the info of a player just updated. This is a good example of when zip compression can be useful.
 *SendTeam
-**'''Client-&gt;Server:''' &lt;Network Flags&gt;&lt;? trainerInfo:[[Network Protocol#TrainerInfo|TrainerInfo]] ?&gt;&lt;? &lt;keepsOldTeams:bool&gt;&lt;#&lt;numberOfTeams:uint8&gt;&lt;team:[[Network Protocol#Team|Team]]*numberOfTeams&gt;#&gt;&lt;#&lt;teamChanged:uint8&gt;&lt;team:[[Network Protocol#Team|Team]]&gt;*#&gt; ?&gt; - Tells the server that we are changing teams
+**'''Client-&gt;Server:''' &lt;Network Flags&gt;&lt;? trainerInfo:[[Network Protocol#wiki-TrainerInfo|TrainerInfo]] ?&gt;&lt;? &lt;keepsOldTeams:bool&gt;&lt;#&lt;numberOfTeams:uint8&gt;&lt;team:[[Network Protocol#wiki-Team|Team]]*numberOfTeams&gt;#&gt;&lt;#&lt;teamChanged:uint8&gt;&lt;team:[[Network Protocol#wiki-Team|Team]]&gt;*#&gt; ?&gt; - Tells the server that we are changing teams
 ***'''Network Flags''': hasTrainerInfo, hasTeamChange
 ***'''Team Stuff:''' Either we choose to replace all teams, or only some. This is described by keepsOldTeams.
 ****In case we replace all teams, the number of teams is sent followed by those teams
 ****In case we only change some teams, for each team changed the id of the team followed by the team itself are sent.
-**'''Server-&gt;Client:''' &lt;Network Flags&gt;&lt;? name:string ?&gt;&lt;? info:string ?&gt;&lt;? &lt;teamId: uint8&gt;&lt;rating:uint16&gt; ?&gt;&lt;? &lt;numberOfTeamsChanged:uint8&gt;&lt; (&lt;teamId:uint8&gt;&lt;tier: string&gt;&lt;? pokes:[[Network Protocol#pokeid|pokeid]]*6 ?&gt;&lt;? rating:uint16 ?&gt;)*numberofteams &gt; ?&gt; - Tell a player that some info about the player changed
+**'''Server-&gt;Client:''' &lt;Network Flags&gt;&lt;? name:string ?&gt;&lt;? info:string ?&gt;&lt;? &lt;teamId: uint8&gt;&lt;rating:uint16&gt; ?&gt;&lt;? &lt;numberOfTeamsChanged:uint8&gt;&lt; (&lt;teamId:uint8&gt;&lt;tier: string&gt;&lt;? pokes:[[Network Protocol#wiki-pokeid|pokeid]]*6 ?&gt;&lt;? rating:uint16 ?&gt;)*numberofteams &gt; ?&gt; - Tell a player that some info about the player changed
 ***'''Network Flags:''' hasNameChanged, hasInfoChanged, hasRatingChanged, hasChangedTeams, showsTeam, showsRating
 *ChallengeStuff
-**'''Client-&gt;Server:''' &lt;challenge info:[[Network Protocol#ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
-**'''Server-&gt;Client:''' &lt;challenge info:[[Network Protocol#ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
+**'''Client-&gt;Server:''' &lt;challenge info:[[Network Protocol#wiki-ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
+**'''Server-&gt;Client:''' &lt;challenge info:[[Network Protocol#wiki-ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
 *EngageBattle
-**'''Server-&gt;Client:''' &lt;battleid: uint32&gt;&lt;Network Flags&gt;&lt;[[Network Protocol#Battle Mode|battleMode]]: uint8&gt;&lt;player1:uint32&gt;&lt;player2:uint32&gt;&lt;? &lt;details:[[Network Protocol#BattleDetails|BattleDetails]]&gt; &lt;team: [[Network Protocol#TeamBattle|TeamBattle]]&gt; ?&gt; 
+**'''Server-&gt;Client:''' &lt;battleid: uint32&gt;&lt;Network Flags&gt;&lt;[[Network Protocol#wiki-Battle Mode|battleMode]]: uint8&gt;&lt;player1:uint32&gt;&lt;player2:uint32&gt;&lt;? &lt;details:[[Network Protocol#wiki-BattleDetails|BattleDetails]]&gt; &lt;team: [[Network Protocol#wiki-TeamBattle|TeamBattle]]&gt; ?&gt; 
 ***'''Network Flags:''' isOwnBattle
 ***'''Note:''' The data after the mode could change format if mode isn't Singles/Doubles/Triples/Rotation. If you don't reckognise the battleMode, it's advised to ignore the data after it.
 *BattleFinished
 **'''Client-&gt;Server:''' &lt;battleId: uint32&gt; - Forfeits/Closes the battle
-**'''Server-&gt;Client:''' &lt;battleId: uint32&gt;&lt;[[Network Protocol#Battle Result|result]]: uint8&gt;&lt;[[Network Protocol#Battle Mode|battleMode]]:uint8&gt;&lt;winner:uint32&gt;&lt;loser:uint32&gt;
+**'''Server-&gt;Client:''' &lt;battleId: uint32&gt;&lt;[[Network Protocol#wiki-Battle Result|result]]: uint8&gt;&lt;[[Network Protocol#wiki-Battle Mode|battleMode]]:uint8&gt;&lt;winner:uint32&gt;&lt;loser:uint32&gt;
 ***'''Note:''' The data after the mode could change format if mode isn't Singles/Doubles/Triples/Rotation. If you don't reckognise the battleMode, it's advised to ignore the data after it.
 *BattleMessage = 10
 *BattleChat
@@ -145,7 +145,7 @@ The final byte per byte would be:
 ***'''id:''' The id the user had before being disconnected.
 ***'''secret:''' The hash the server sent to the client in case it needed reconnect, in the ''Login'' packet.
 ***'''numberofcommands:''' The total number of commands the client received since it connected to the server, including the Keep Alive commands. Used to tell the server where to catch up.
-**'''Server-&gt;Client:''' &lt;isSuccessful: bool&gt;&lt;[[Network Protocol#Reconnect Failure|failureReason]]: uint8&gt; - Used to tell if a reconnect attempt is successful or not
+**'''Server-&gt;Client:''' &lt;isSuccessful: bool&gt;&lt;[[Network Protocol#wiki-Reconnect Failure|failureReason]]: uint8&gt; - Used to tell if a reconnect attempt is successful or not
 ***'''Note: ''' For successful attempts it's advised not to send this message at all but rather send all the 'catchup' data. This may change in the future
 *Unused command
 *SendPM = 20
@@ -167,7 +167,7 @@ The final byte per byte would be:
 *ShowTeamChange
 *VersionControl
 **Server-&gt;Client
-***'''Format:''' &lt;Protocol version: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;Data Flags&gt;&lt;Latest network protocol with new features:[[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;Latest network protocol with with compatibility breaks: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;latest network protocol with major compatibility breaks: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;server name: string&gt; - Sent to the client as soon as connection is established, gives info about version of the server
+***'''Format:''' &lt;Protocol version: [[Network Protocol#wiki-ProtocolVersion|ProtocolVersion]]&gt;&lt;Data Flags&gt;&lt;Latest network protocol with new features:[[Network Protocol#wiki-ProtocolVersion|ProtocolVersion]]&gt;&lt;Latest network protocol with with compatibility breaks: [[Network Protocol#wiki-ProtocolVersion|ProtocolVersion]]&gt;&lt;latest network protocol with major compatibility breaks: [[Network Protocol#wiki-ProtocolVersion|ProtocolVersion]]&gt;&lt;server name: string&gt; - Sent to the client as soon as connection is established, gives info about version of the server
 ****'''Data Flags:''' supportsZipCompression - does the server support zip compressing?
 *TierSelection
 *ServMaxChange
@@ -205,21 +205,21 @@ The final byte per byte would be:
 ==Data Structures==
 
 ===TrainerInfo===
-TrainerInfo is [[Network Protocol#Version Control|version controlled]].
+TrainerInfo is [[Network Protocol#wiki-Version Control|version controlled]].
 
 '''Format:''' &lt;Network Flags&gt;&lt;avatar: uint16&gt;&lt;info: string&gt;&lt;?&lt;winning message: string&gt;&lt;losing message: string&gt;&lt;Tie message: string&gt;?&gt;<br>
 '''Network Flags:''' hasBattleMessages
 
 ===Team===
-Team is [[Network Protocol#Version Control|version controlled]].
+Team is [[Network Protocol#wiki-Version Control|version controlled]].
 
-'''Format:''' &lt;NetworkFlags&gt;&lt;? defaultTier: string ?&gt;&lt;teamGen:[[Network Protocol#generation|generation]]&gt;&lt;? numberOfPokemon:uint8?&gt;&lt;pokes:[[Network Protocol#PokePersonal|PokePersonal]]*hasNumberOfPokemon?numberOfPokemon:6&gt;<br>
+'''Format:''' &lt;NetworkFlags&gt;&lt;? defaultTier: string ?&gt;&lt;teamGen:[[Network Protocol#wiki-generation|generation]]&gt;&lt;? numberOfPokemon:uint8?&gt;&lt;pokes:[[Network Protocol#wiki-PokePersonal|PokePersonal]]*hasNumberOfPokemon?numberOfPokemon:6&gt;<br>
 '''Network Flags:''' hasDefaultTier, hasNumberOfPokemon
 
 ===PokePersonal===
-PokePersonal is [[Network Protocol#Version Control|version controlled]].
+PokePersonal is [[Network Protocol#wiki-Version Control|version controlled]].
 
-'''Format:''' &lt;Network flags&gt;&lt;? gen: [[Network Protocol#generation|generation]] ?&gt;&lt;num:[[Network Protocol#pokeid|pokeid]]&gt;&lt;level:uint8&gt;&lt;Data flags&gt;&lt;? nick:string ?&gt;&lt;# item:uint16 #&gt;&lt;# ability:uint16 #&gt;&lt;# nature:uint8 #&gt;&lt;# gender:uint8 #&gt;&lt;#? happiness:uint8 ?#&gt;&lt; &lt;? pp ups: uint8 ?&gt;&lt;move: uint16&gt;*4 &gt;&lt;EV: uint8*6&gt;&lt;? IV: uint8*6 ?&gt;<br>
+'''Format:''' &lt;Network flags&gt;&lt;? gen: [[Network Protocol#wiki-generation|generation]] ?&gt;&lt;num:[[Network Protocol#wiki-pokeid|pokeid]]&gt;&lt;level:uint8&gt;&lt;Data flags&gt;&lt;? nick:string ?&gt;&lt;# item:uint16 #&gt;&lt;# ability:uint16 #&gt;&lt;# nature:uint8 #&gt;&lt;# gender:uint8 #&gt;&lt;#? happiness:uint8 ?#&gt;&lt; &lt;? pp ups: uint8 ?&gt;&lt;move: uint16&gt;*4 &gt;&lt;EV: uint8*6&gt;&lt;? IV: uint8*6 ?&gt;<br>
 '''Network flags:''' hasGen, hasNickname, hasHappiness, hasPPups, hasIVs<br>
 '''Data flags:''' isShiny
 
@@ -232,9 +232,9 @@ The gen data shouldn't be necessary and the official client won't use them: They
 For example, Shaymin-S has num = 492 and formeNum = 1, and pokemons without formes have formeNum = 0.
 
 ===PlayerInfo===
-PlayerInfo is [[Network Protocol#Version Control|version controlled]].
+PlayerInfo is [[Network Protocol#wiki-Version Control|version controlled]].
 
-'''Format:'''&lt;id:uint32&gt;&lt;Network Flags&gt;&lt;avatar:uint16&gt;&lt;name:string&gt;&lt;info:string&gt;&lt;auth:int8&gt;&lt;numberOfTiers:uint8&gt;&lt;(&lt;tier:string&gt;&lt;gen:[[Network Protocol#generation|generation]]&gt;&lt;? pokemons:[[Network Protocol#pokeid|pokeid]]*6 ?&gt;&lt;? rating:int16 ?&gt;)*numberOfTiers&gt;&lt;color:QColor&gt;&lt;state:uint8&gt;<br>
+'''Format:'''&lt;id:uint32&gt;&lt;Network Flags&gt;&lt;avatar:uint16&gt;&lt;name:string&gt;&lt;info:string&gt;&lt;auth:int8&gt;&lt;numberOfTiers:uint8&gt;&lt;(&lt;tier:string&gt;&lt;gen:[[Network Protocol#wiki-generation|generation]]&gt;&lt;? pokemons:[[Network Protocol#wiki-pokeid|pokeid]]*6 ?&gt;&lt;? rating:int16 ?&gt;)*numberOfTiers&gt;&lt;color:QColor&gt;&lt;state:uint8&gt;<br>
 '''Network Flags:'''showsTeam, showsRating
 
 The tiers correspond to the teams of the player: the first tier to the first team, and so on. Thus, someone can have the same tier several times.
@@ -255,7 +255,7 @@ Flags are added up from the following array:
 |}
 
 ===ChallengeInfo===
-&lt;description:uint8&gt;&lt;playerId:int32&gt;&lt;team:uint8&gt;&lt;clauses:uint32&gt;&lt;[[Network Protocol#Battle_Mode|battleMode]]:uint8&gt;<br>
+&lt;description:uint8&gt;&lt;playerId:int32&gt;&lt;team:uint8&gt;&lt;clauses:uint32&gt;&lt;[[Network Protocol#wiki-Battle_Mode|battleMode]]:uint8&gt;<br>
 Description tells what kind of information is sent:
 {| border="1"
 ! Mode
@@ -352,15 +352,15 @@ Clauses are added up from the following array:
 |}
 
 ===BattleConfiguration===
-'''Format:''' &lt;Network Flags&gt;&lt;Data Flags&gt;&lt;gen: [[Network Protocol#generation|generation]]&gt;&lt;[[Network Protocol#Battle_Mode|battleMode]]:uint8&gt;&lt;clauses:uint32&gt;&lt;?numberOfIds:uint8?&gt;&lt;ids:uint32*hasNumberOfIds?2:numberOfIds&gt;<br>
+'''Format:''' &lt;Network Flags&gt;&lt;Data Flags&gt;&lt;gen: [[Network Protocol#wiki-generation|generation]]&gt;&lt;[[Network Protocol#wiki-Battle_Mode|battleMode]]:uint8&gt;&lt;clauses:uint32&gt;&lt;?numberOfIds:uint8?&gt;&lt;ids:uint32*hasNumberOfIds?2:numberOfIds&gt;<br>
 '''Network Flags:''' hasNumberOfIds<br>
 '''Data Flags:''' isRated
 
 ===TeamBattle===
-&lt;pokemons:[[Network Protocol#PokeBattle*6|PokeBattle*6]]&gt;
+&lt;pokemons:[[Network Protocol#wiki-PokeBattle*6|PokeBattle*6]]&gt;
 
 ===PokeBattle===
-'''Format:''' &lt;num:{{anc|pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: [[Network Protocol#BattleMove|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
+'''Format:''' &lt;num:{{anc|pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: [[Network Protocol#wiki-BattleMove|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
 '''Data Flags:''' isShiny
 
 ===BattleMove===
@@ -403,4 +403,4 @@ In any case, a reconnect failure with wrong identification info or no reconnect 
 ===ProtocolVersion===
 '''Format:''' &lt;version number: uint16&gt;&lt;subversion number: uint16&gt;
 
-See [[Network Protocol#Version Control|version control]] for more info.
+See [[Network Protocol#wiki-Version Control|version control]] for more info.
