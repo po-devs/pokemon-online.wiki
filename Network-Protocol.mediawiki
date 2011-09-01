@@ -110,7 +110,7 @@ The final byte per byte would be:
 **'''Registry-&gt;Client:''' &lt;name:string&gt; &lt;desc:string&gt; &lt;numPlayers:uint16&gt; &lt;ip:string&gt; &lt;maxPlayers:uint16&gt; &lt;port:uint16&gt; - Sends a server and its info to the client. Note: The registry automatically sends the server data when a client connects to its port 5081 (host is pokemon-online.dynalias.net).
 **'''Server-&gt;Client:''' &lt;infos: [[Network Protocol#PlayerInfo|PlayerInfo]]*&gt; - Sends several player infos to the client. When several are sent at the same time, it usually indicates that you are about to join a channel with said players, otherwise the info of a player just updated. This is a good example of when zip compression can be useful.
 *SendTeam
-**'''Client-&gt;Server:''' &lt;Network Flags&gt;&lt;? trainerInfo:[[Network Protocol#TrainerInfo}} ?&gt;&lt;? &lt;keepsOldTeams:bool&gt;&lt;#&lt;numberOfTeams:uint8&gt;&lt;team:{{anc|Team}}*numberOfTeams&gt;#&gt;&lt;#&lt;teamChanged:uint8&gt;&lt;team:{{anc|Team|TrainerInfo}} ?&gt;&lt;? &lt;keepsOldTeams:bool&gt;&lt;#&lt;numberOfTeams:uint8&gt;&lt;team:{{anc|Team}}*numberOfTeams&gt;#&gt;&lt;#&lt;teamChanged:uint8&gt;&lt;team:{{anc|Team]]&gt;*#&gt; ?&gt; - Tells the server that we are changing teams
+**'''Client-&gt;Server:''' &lt;Network Flags&gt;&lt;? trainerInfo:[[Network Protocol#TrainerInfo|TrainerInfo]] ?&gt;&lt;? &lt;keepsOldTeams:bool&gt;&lt;#&lt;numberOfTeams:uint8&gt;&lt;team:[[Network Protocol#Team|Team]]*numberOfTeams&gt;#&gt;&lt;#&lt;teamChanged:uint8&gt;&lt;team:[[Network Protocol#Team|Team]]&gt;*#&gt; ?&gt; - Tells the server that we are changing teams
 ***'''Network Flags''': hasTrainerInfo, hasTeamChange
 ***'''Team Stuff:''' Either we choose to replace all teams, or only some. This is described by keepsOldTeams.
 ****In case we replace all teams, the number of teams is sent followed by those teams
@@ -121,7 +121,7 @@ The final byte per byte would be:
 **'''Client-&gt;Server:''' &lt;challenge info:[[Network Protocol#ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
 **'''Server-&gt;Client:''' &lt;challenge info:[[Network Protocol#ChallengeInfo|ChallengeInfo]]&gt; - The info regarding the challenge (opponent, status, team, ...)
 *EngageBattle
-**'''Server-&gt;Client:''' &lt;battleid: uint32&gt;&lt;Network Flags&gt;&lt;[[Network Protocol#Battle Mode|battleMode]]: uint8&gt;&lt;player1:uint32&gt;&lt;player2:uint32&gt;&lt;? &lt;details:[[Network Protocol#BattleDetails}}&gt; &lt;team: {{anc|TeamBattle|BattleDetails}}&gt; &lt;team: {{anc|TeamBattle]]&gt; ?&gt; 
+**'''Server-&gt;Client:''' &lt;battleid: uint32&gt;&lt;Network Flags&gt;&lt;[[Network Protocol#Battle Mode|battleMode]]: uint8&gt;&lt;player1:uint32&gt;&lt;player2:uint32&gt;&lt;? &lt;details:[[Network Protocol#BattleDetails|BattleDetails]]&gt; &lt;team: [[Network Protocol#TeamBattle|TeamBattle]]&gt; ?&gt; 
 ***'''Network Flags:''' isOwnBattle
 ***'''Note:''' The data after the mode could change format if mode isn't Singles/Doubles/Triples/Rotation. If you don't reckognise the battleMode, it's advised to ignore the data after it.
 *BattleFinished
@@ -167,7 +167,7 @@ The final byte per byte would be:
 *ShowTeamChange
 *VersionControl
 **Server-&gt;Client
-***'''Format:''' &lt;Protocol version: [[Network Protocol#ProtocolVersion}}&gt;&lt;Data Flags&gt;&lt;Latest network protocol with new features:{{anc|ProtocolVersion}}&gt;&lt;Latest network protocol with with compatibility breaks: {{anc|ProtocolVersion}}&gt;&lt;latest network protocol with major compatibility breaks: {{anc|ProtocolVersion|ProtocolVersion}}&gt;&lt;Data Flags&gt;&lt;Latest network protocol with new features:{{anc|ProtocolVersion}}&gt;&lt;Latest network protocol with with compatibility breaks: {{anc|ProtocolVersion}}&gt;&lt;latest network protocol with major compatibility breaks: {{anc|ProtocolVersion]]&gt;&lt;server name: string&gt; - Sent to the client as soon as connection is established, gives info about version of the server
+***'''Format:''' &lt;Protocol version: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;Data Flags&gt;&lt;Latest network protocol with new features:[[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;Latest network protocol with with compatibility breaks: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;latest network protocol with major compatibility breaks: [[Network Protocol#ProtocolVersion|ProtocolVersion]]&gt;&lt;server name: string&gt; - Sent to the client as soon as connection is established, gives info about version of the server
 ****'''Data Flags:''' supportsZipCompression - does the server support zip compressing?
 *TierSelection
 *ServMaxChange
@@ -213,13 +213,13 @@ TrainerInfo is [[Network Protocol#Version Control|version controlled]].
 ===Team===
 Team is [[Network Protocol#Version Control|version controlled]].
 
-'''Format:''' &lt;NetworkFlags&gt;&lt;? defaultTier: string ?&gt;&lt;teamGen:[[Network Protocol#generation}}&gt;&lt;? numberOfPokemon:uint8?&gt;&lt;pokes:{{anc|PokePersonal|generation}}&gt;&lt;? numberOfPokemon:uint8?&gt;&lt;pokes:{{anc|PokePersonal]]*hasNumberOfPokemon?numberOfPokemon:6&gt;<br>
+'''Format:''' &lt;NetworkFlags&gt;&lt;? defaultTier: string ?&gt;&lt;teamGen:[[Network Protocol#generation|generation]]&gt;&lt;? numberOfPokemon:uint8?&gt;&lt;pokes:[[Network Protocol#PokePersonal|PokePersonal]]*hasNumberOfPokemon?numberOfPokemon:6&gt;<br>
 '''Network Flags:''' hasDefaultTier, hasNumberOfPokemon
 
 ===PokePersonal===
 PokePersonal is [[Network Protocol#Version Control|version controlled]].
 
-'''Format:''' &lt;Network flags&gt;&lt;? gen: [[Network Protocol#generation}} ?&gt;&lt;num:{{anc|pokeid|generation}} ?&gt;&lt;num:{{anc|pokeid]]&gt;&lt;level:uint8&gt;&lt;Data flags&gt;&lt;? nick:string ?&gt;&lt;# item:uint16 #&gt;&lt;# ability:uint16 #&gt;&lt;# nature:uint8 #&gt;&lt;# gender:uint8 #&gt;&lt;#? happiness:uint8 ?#&gt;&lt; &lt;? pp ups: uint8 ?&gt;&lt;move: uint16&gt;*4 &gt;&lt;EV: uint8*6&gt;&lt;? IV: uint8*6 ?&gt;<br>
+'''Format:''' &lt;Network flags&gt;&lt;? gen: [[Network Protocol#generation|generation]] ?&gt;&lt;num:[[Network Protocol#pokeid|pokeid]]&gt;&lt;level:uint8&gt;&lt;Data flags&gt;&lt;? nick:string ?&gt;&lt;# item:uint16 #&gt;&lt;# ability:uint16 #&gt;&lt;# nature:uint8 #&gt;&lt;# gender:uint8 #&gt;&lt;#? happiness:uint8 ?#&gt;&lt; &lt;? pp ups: uint8 ?&gt;&lt;move: uint16&gt;*4 &gt;&lt;EV: uint8*6&gt;&lt;? IV: uint8*6 ?&gt;<br>
 '''Network flags:''' hasGen, hasNickname, hasHappiness, hasPPups, hasIVs<br>
 '''Data flags:''' isShiny
 
@@ -234,7 +234,7 @@ For example, Shaymin-S has num = 492 and formeNum = 1, and pokemons without form
 ===PlayerInfo===
 PlayerInfo is [[Network Protocol#Version Control|version controlled]].
 
-'''Format:'''&lt;id:uint32&gt;&lt;Network Flags&gt;&lt;avatar:uint16&gt;&lt;name:string&gt;&lt;info:string&gt;&lt;auth:int8&gt;&lt;numberOfTiers:uint8&gt;&lt;(&lt;tier:string&gt;&lt;gen:[[Network Protocol#generation}}&gt;&lt;? pokemons:{{anc|pokeid|generation}}&gt;&lt;? pokemons:{{anc|pokeid]]*6 ?&gt;&lt;? rating:int16 ?&gt;)*numberOfTiers&gt;&lt;color:QColor&gt;&lt;state:uint8&gt;<br>
+'''Format:'''&lt;id:uint32&gt;&lt;Network Flags&gt;&lt;avatar:uint16&gt;&lt;name:string&gt;&lt;info:string&gt;&lt;auth:int8&gt;&lt;numberOfTiers:uint8&gt;&lt;(&lt;tier:string&gt;&lt;gen:[[Network Protocol#generation|generation]]&gt;&lt;? pokemons:[[Network Protocol#pokeid|pokeid]]*6 ?&gt;&lt;? rating:int16 ?&gt;)*numberOfTiers&gt;&lt;color:QColor&gt;&lt;state:uint8&gt;<br>
 '''Network Flags:'''showsTeam, showsRating
 
 The tiers correspond to the teams of the player: the first tier to the first team, and so on. Thus, someone can have the same tier several times.
@@ -360,7 +360,7 @@ Clauses are added up from the following array:
 &lt;pokemons:[[Network Protocol#PokeBattle*6|PokeBattle*6]]&gt;
 
 ===PokeBattle===
-'''Format:''' &lt;num:[[Network Protocol#pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: {{anc|BattleMove|pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: {{anc|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
+'''Format:''' &lt;num:{{anc|pokeid&gt;&lt;Data Flags&gt;&lt;nick:string&gt;&lt;totalHP:uint16&gt;&lt;HP:uint16&gt;&lt;gender: uint8&gt;&lt;level: uint8&gt;&lt;item: uint16&gt;&lt;ability: uint16&gt;&lt;happiness: uint8&gt;&lt;stats:uint16*5&gt;&lt;moves: [[Network Protocol#BattleMove|BattleMove]]*4&gt;&lt;evs:uint8*6&gt;&lt;ivs:uint8*6&gt;<br>
 '''Data Flags:''' isShiny
 
 ===BattleMove===
