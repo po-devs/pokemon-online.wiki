@@ -1,6 +1,7 @@
 1. Install command line tools from xcode:
-* Install xcode from the mac App store
-* Go to preferences, downloads and click install next to command line tools
+
+  * Install xcode from the mac App store
+  * Go to preferences, downloads and click install next to command line tools
 
 2. Install homebrew (personally, this is my package manager of choice).  If you know how to use other package managers well (macports) please skip this step.  I have not tested this guide for macports
 http://mxcl.github.io/homebrew/
@@ -23,8 +24,8 @@ Macports: http://www.ficksworkshop.com/blog/14-coding/65-installing-gcc-on-mac
 
 8. cd to the pokemon-online directory.  Open PokemonOnline.pro in your favorite editor and make sure the config for po_server has src/BattleManager in it.  It should look something like this when you are done:
 CONFIG(po_server) {
-    SUBDIRS += src/Server \
-	    src/BattleManager \
+   SUBDIRS += src/Server \
+            src/BattleManager \
             src/QJson \
             src/QtWebsocket \#git://gitorious.org/qtwebsocket/qtwebsocket.git
             src/RelayStation
