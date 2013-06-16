@@ -4,6 +4,71 @@ The script functions are properties of the sys object (with one or two exception
 
 Some are deprecated and should not be used in new code, those are listed [here](https://github.com/po-devs/pokemon-online/wiki/Deprecated-Server-Script-Functions).
 
+
+### Utility
+```js
+timerID = sys.setTimer(call, time, repeats)
+```
+Calls the code in ```call``` after ```time``` milliseconds. If ```repeats``` is true then this call repeats itself until unset. Gives a ```timerID``` that can be used to unset the timer.
+
+```js
+sys.unsetTimer(timerID)
+```
+Cancels a timer function
+
+```js
+sys.unsetAllTimers()
+```
+Good for dealing with buggy scripts sometimes.
+
+### Files / I/O
+
+```js
+sys.exists(filename) // also sys.getFileContent
+```
+Returns if the file exists.
+
+```js
+sys.read(filename) // also sys.getFileContent
+```
+Returns the content of the file.
+
+```js
+sys.write(filename, content) // also sys.writeToFile
+```
+Clear the content of the file and write that.
+
+```js
+sys.append(filename, content) // also sys.appendToFile
+```
+Append content to the content of the file.
+
+```js
+sys.rm(filename) // also sys.deleteFile
+```
+Delete the file
+
+
+```js
+sys.getVal(file, key)
+```
+Returns the variable stored in the file with that key.
+
+```js
+sys.saveVal(file, key, value)
+```
+saves a variable to a file so it'll still be there after a server restart.
+
+```js
+sys.removeVal(key, file)
+```
+deletes the variable in the file.
+
+```js
+sys.getValKeys(file)
+```
+Returns an array of keys stored (without values) of the file.
+
 ### Messages
 
 ```js
@@ -214,9 +279,6 @@ sys.updatePlayer(player_id)
 ```
 updated changed player data for all player in server (after changing Pokémon with script for example, so the correct team is shown in the challenge window). This is not needed for changeInfo as is does that automatically.
 
-## Configuration
-
-
 ## Scripting
 
 ```js
@@ -239,27 +301,6 @@ if called before an event occurs, if possible, stop the events from happening. I
 sys.system(command)
 ```
 tell the underlying OS to run the command line.
-
-## Files
-
-```js
-sys.appendToFile(filename, content)
-```
-append content to the content of the file.
-
-```js
-sys.deleteFile(filename)
-```
-
-```js
-sys.getFileContent(filename)
-```
-returns the content of the file.
-
-```js
-sys.writeToFile(filename, content)
-```
-clear the content of the file and write that.
 
 ### Web
 
