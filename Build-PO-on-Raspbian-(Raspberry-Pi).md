@@ -14,7 +14,7 @@ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qren
 
 Either:
 
-\+ ```#define CORO_UCONTEXT```
+\+ ```#define CORO_UCONTEXT``` in ```./Utilities/coro.h```
 
 Or do qmake with ```"DEFINES += CORO_UCONTEXT``` in each _subdirectory_ it's required in
 
