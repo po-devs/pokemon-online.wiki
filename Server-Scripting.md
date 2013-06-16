@@ -9,6 +9,6 @@ Some non-standard extensions to javascript are present. If you receive an error,
 
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
 
-## [Script Events]()
+## [Script Events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
 
 The script events are called upon the script object. These methods of the script object that are used by the scripengine are called "events". Some events may be stopped with `sys.stopEvent()`.
