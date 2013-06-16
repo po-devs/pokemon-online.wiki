@@ -1,9 +1,8 @@
-
 # Script Functions
 
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
 
-Some are deprecated and should not be used in new code, those are listed [here]().
+Some are deprecated and should not be used in new code, those are listed [here](https://github.com/po-devs/pokemon-online/wiki/Deprecated-Server-Script-Functions).
 
 ### Messages
 
@@ -217,62 +216,14 @@ updated changed player data for all player in server (after changing Pokémon wi
 
 ## Configuration
 
-```js
-sys.getVal(key)
-```
-returns the variable stored in the registry with that key.
-
-```js
-sys.getVal(file, key)
-```
-returns the variable stored in the file with that key.
-
-```js
-sys.getValKeys(file)
-```
-returns an array of keys stored (without values). "file" parameter is optional.
-
-```js
-sys.removeVal(key)
-```
-deletes the variable in the registry.
-
-```js
-sys.removeVal(key, file)
-```
-deletes the variable in the file.
-
-```js
-sys.saveVal(key, value)
-```
-saves a variable in the registry so it'll still be there after a server restart.
-
-```js
-sys.saveVal(file, key, value)
-```
-saves a variable to a file so it'll still be there after a server restart.
 
 ## Scripting
-
-```js
-sys.callLater(script, seconds)
-```
-runs the script given in parameter seconds later.
-
-```js
-sys.callQuickly(script, milliseconds)
-```
-works like callLater() but accepts milliseconds as parameter instead of seconds. Don't overdo it.
 
 ```js
 sys.changeScript(newScript, triggerStartUp)
 ```
 changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
 
-```js
-sys.delayedCall(function, seconds)
-```
-works like callLater() but accepts a function without arguments as a first parameter instead of a string. See [[Passing a function to a delayedCall]] for details.
 
 ```js
 sys.eval(script)
