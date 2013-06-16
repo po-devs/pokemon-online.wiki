@@ -1,5 +1,5 @@
 Server Script Events[WIP]
-## Basic
+### Basic
 
 * `loadScript: function ()` When the script is loaded, can be stopped with sys.stopEvent();
 * `unloadScript: function()` When the script is unloaded.
