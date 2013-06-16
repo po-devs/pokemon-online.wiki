@@ -4,15 +4,11 @@ These functions are old and shouldn't be used, but they are kept so old code con
 ```js
 sys.callLater(script, seconds)
 ```
-**Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.**
-
 Runs the script given in parameter seconds later. 
 
 ```js
 sys.callQuickly(script, milliseconds)
 ```
-**Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.**
-
 works like callLater() but accepts milliseconds as parameter instead of seconds. Don't overdo it. 
 
 ```js
@@ -20,7 +16,7 @@ sys.delayedCall(function, seconds)
 ```
 Works like callLater() but accepts a function without arguments as a first parameter instead of a string.
 
-### Deprecated in favor of the same functions when accepting a file name.
+### Deprecated in favor of ```sys.getVal(filename, key)```, ```sys.saveVal(filename, key, value)```, ```sys.getValKeys(filename)```, and ```sys.removeVal(filename, key)```.
 ```js
 sys.getVal(key)
 ```
