@@ -1,6 +1,7 @@
 These functions are old and shouldn't be used, but they are kept so old code continues to work.
 
 ### Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.
+These three functions do everything this massive conglomerate of functions did.
 ```js
 sys.callLater(script, seconds)
 ```
