@@ -1,6 +1,6 @@
 Home page of the scripts documentation.
 
 Links to:
-- Server Scripts
-- Client Scripts
-- Battle Scripts
+- [Server Scripting](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)
+- Client Scripting
+- Battle Scripting
