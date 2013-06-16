@@ -1,4 +1,3 @@
-Server Script Events[WIP]
 ### Basic
 
 * `loadScript: function ()` When the script is loaded, can be stopped with sys.stopEvent();
