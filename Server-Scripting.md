@@ -1,6 +1,6 @@
 # Script Environment
 
-The script will execute in a global environment, and the return value of the initial execution is the ```scirpt``` object.
+The script will execute in a global environment, and the return value of the initial execution is the ```script``` object.
 
 The following global properties exist:
 
@@ -17,11 +17,11 @@ I don't know why we have this, but it's functions _should_ also be present on sy
 ```js
 SESSION
 ```
-Some thingermagiger to do other things
+Something? not sure what it does.
 
-# Script Functions
+## Script Functions
 
-
+### Messages
 
 ```js
 sys.clearChat()
@@ -53,12 +53,12 @@ sends a message to the mainchat. If optional channelId is not present, will send
 ```js
 sys.sendHtmlAll(message, channelId)
 ```
-sends a message to the mainchat. It will be displayed in html. If optional channelId is not present, will send a message to all channels. See [[Sending HTML]] for details.
+sends a message to the mainchat. It will be displayed in html. If optional channelId is not present, will send a message to all channels.
 
 ```js
 sys.sendHtmlMessage(playerId, message, channelId)
 ```
-sends a message only to the mainchat of that player. It will be displayed in html. If optional channelId is not present, will send a message to the user on all his channels. See [[Sending HTML]] for details.
+sends a message only to the mainchat of that player. It will be displayed in html. If optional channelId is not present, will send a message to the user on all his channels.
 
 ```js
 sys.sendMessage(playerId, message, channelId)
