@@ -171,12 +171,6 @@ number of rated battles player did.
 * `sys.ratedBattles(name, tier)`
 number of rated battles player did in a given tier.
 
-* `sys.resetLadder(tier)`
-reset all players rankings in the selected tier and update them on the server.
-
-* `sys.synchronizeTierWithSQL(tier)`
-reloads all the ratings of the tier from the SQL database and updates all the ratings of the people of the tier on the server.
-
 * `sys.tier(player_id, team)`
 returns the tier of that player.
 
@@ -417,6 +411,12 @@ Returns Pokémon's nickname.
 ## Server management and configuration
 
 These functions affect server globally.
+
+* `sys.resetLadder(tier)`
+reset all players rankings in the selected tier and update them on the server.
+
+* `sys.synchronizeTierWithSQL(tier)`
+reloads all the ratings of the tier from the SQL database and updates all the ratings of the people of the tier on the server.
 
 * `sys.exportMemberDatabase()`
 saves all the members database to a file called members.txt, which would be imported on next restart if the SQL database were empty of players.
