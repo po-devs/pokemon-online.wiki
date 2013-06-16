@@ -13,7 +13,8 @@ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qren
 ## Fix coro:
 
 Either:
-+ ```#define CORO_UCONTEXT```
+\+ ```#define CORO_UCONTEXT```
+
 Or do qmake with ```"DEFINES += CORO_UCONTEXT``` in each _subdirectory_ it's required in
 
 ## Build:
