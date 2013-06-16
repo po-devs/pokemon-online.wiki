@@ -8,3 +8,5 @@ Some non-standard extensions to javascript are present. If you receive an error,
 ## [Script Functions](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Functions)
 
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
+
+## [Script Events]()
