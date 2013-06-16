@@ -464,9 +464,6 @@ updates all ratings (has something to do with rating decay).
 * `sys.rand(min, max)`
 returns a random number between min inclusive and max exclusive (like rand(0, 4) will return 0, 1, 2 or 3).
 
-* `sys.time()`
-returns the number of seconds elapsed since 1 Jan 1970.
-
 ## Channels
 
 It is advised to allow the user to have at least one channel open at all times. Naturally, the server won't allow a user to leave a channel if it's the last channel open, but it's possible with scripts. If a user has no channel open, he has a blank screen replacing main chat, players list, and battles list, and it's not very nice.
