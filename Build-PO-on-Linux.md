@@ -11,26 +11,19 @@ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qren
 
 ## Build:
 
-```
+```bash
 qmake "CONFIG += po_server po_client"
-```
-
-```
 make -k -j4
 ```
 
 ## Then to run:
 
-```
+```bash
 cp ./scripts/start-* ./bin/
-```
-```
 cd bin
-```
-```
 ./start-server --headless
 ```
 or just
-```
+```bash
 ./start-server
 ```
