@@ -2,7 +2,7 @@ This is similar to building on normal Linux with a few changes.
 
 ## How to get:
 ```bash
-user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
+pi@raspberrypi ~ $ git clone git://github.com/po-devs/pokemon-online.git
 ```
 
 ## Requirements:
