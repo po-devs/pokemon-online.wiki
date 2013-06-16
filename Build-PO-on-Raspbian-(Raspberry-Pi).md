@@ -20,24 +20,19 @@ Or do qmake with ```"DEFINES += CORO_UCONTEXT``` in each _subdirectory_ it's req
 
 ## Build:
 
-```
+```bash
 qmake "CONFIG += po_server po_client"
-```
-
-```
 make -k
 ```
 On a Pi this will take a LONG time, best to run with -k in-case there is an error, and leave it unattended for a few hours.
 
+If you don't want to build the client, remove the "po_client" from the above code.
+
 ## Then to run:
 
-```
+```bash
 cp ./scripts/start-* ./bin/
-```
-```
 cd bin
-```
-```
 ./start-server --headless
 ```
 or just
