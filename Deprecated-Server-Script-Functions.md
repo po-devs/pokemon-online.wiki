@@ -12,9 +12,18 @@ sys.callQuickly(script, milliseconds)
 works like callLater() but accepts milliseconds as parameter instead of seconds. Don't overdo it. 
 
 ```js
-sys.delayedCall(function, seconds)
+sys.delayedCall(func, seconds)
 ```
 Works like callLater() but accepts a function without arguments as a first parameter instead of a string.
+```js
+intervalTimer
+```
+```js
+intervalCall
+```
+```js
+stopTimer
+```
 
 ### Deprecated in favor of ```sys.getVal(filename, key)```, ```sys.saveVal(filename, key, value)```, ```sys.getValKeys(filename)```, and ```sys.removeVal(filename, key)```.
 ```js
