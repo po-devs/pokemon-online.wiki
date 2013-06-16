@@ -1,45 +1,31 @@
 These functions are old and shouldn't be used, but they are kept so old code continues to work.
 
+### Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.
 ```js
 sys.callLater(script, seconds)
 ```
-runs the script given in parameter seconds later.
+**Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.**
+
+Runs the script given in parameter seconds later. 
 
 ```js
 sys.callQuickly(script, milliseconds)
 ```
-works like callLater() but accepts milliseconds as parameter instead of seconds. Don't overdo it.
+**Deprecated in favor of ```sys.setTimer```, ```sys.unsetTimer```, and ```sys.unsetAllTimers```.**
+
+works like callLater() but accepts milliseconds as parameter instead of seconds. Don't overdo it. 
 
 ```js
 sys.delayedCall(function, seconds)
 ```
-works like callLater() but accepts a function without arguments as a first parameter instead of a string.
+Works like callLater() but accepts a function without arguments as a first parameter instead of a string.
 
-
+### Deprecated in favor of the same functions when accepting a file name.
 ```js
 sys.getVal(key)
 ```
 returns the variable stored in the registry with that key.
 
-```js
-sys.getVal(file, key)
-```
-returns the variable stored in the file with that key.
-
-```js
-sys.getValKeys(file)
-```
-returns an array of keys stored (without values). "file" parameter is optional.
-
-```js
-sys.removeVal(key)
-```
-deletes the variable in the registry.
-
-```js
-sys.removeVal(key, file)
-```
-deletes the variable in the file.
 
 ```js
 sys.saveVal(key, value)
@@ -47,6 +33,15 @@ sys.saveVal(key, value)
 saves a variable in the registry so it'll still be there after a server restart.
 
 ```js
-sys.saveVal(file, key, value)
+sys.getValKeys()
 ```
-saves a variable to a file so it'll still be there after a server restart.
+returns an array of keys stored (without values) in the registry.
+
+```js
+sys.removeVal(key)
+```
+deletes the variable in the registry.
+
+
+
+
