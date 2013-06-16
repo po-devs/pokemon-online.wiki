@@ -21,7 +21,7 @@ sys.unsetAllTimers()
 ```
 Good for dealing with buggy scripts sometimes.
 
-### Files / I/O
+### File I/O
 
 ```js
 sys.exists(filename) // also sys.getFileContent
@@ -48,6 +48,16 @@ sys.rm(filename) // also sys.deleteFile
 ```
 Delete the file
 
+```js
+sys.writeObject(filename, object, cpr)
+```
+Writes ```object``` to ```filename``` after serializing and compressing at compression level ``cpr``. ```cpr``` can be omitted.
+
+```js
+sys.readObject(filename)
+```
+Reads an object from ```filename```
+
 
 ```js
 sys.getVal(file, key)
@@ -68,6 +78,11 @@ deletes the variable in the file.
 sys.getValKeys(file)
 ```
 Returns an array of keys stored (without values) of the file.
+
+```js
+sys.exec(filename)
+```
+Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
 
 ### Messages
 
