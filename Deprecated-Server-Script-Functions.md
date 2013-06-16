@@ -17,16 +17,21 @@ sys.delayedCall(func, seconds)
 ```
 Works like callLater() but accepts a function without arguments as a first parameter instead of a string.
 ```js
-intervalTimer
+sys.quickCall
 ```
 ```js
-intervalCall
+sys.intervalTimer
 ```
 ```js
-stopTimer
+sys.intervalCall
+```
+```js
+sys.stopTimer
 ```
 
 ### Deprecated in favor of ```sys.getVal(filename, key)```, ```sys.saveVal(filename, key, value)```, ```sys.getValKeys(filename)```, and ```sys.removeVal(filename, key)```.
+On windows, storing things in the registry is not a good idea, all servers on a username share this namespace! At least on other operating system's it's stored in a file, but this isn't guaranteed!
+
 ```js
 sys.getVal(key)
 ```
