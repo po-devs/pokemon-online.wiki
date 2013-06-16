@@ -24,7 +24,7 @@ Good for dealing with buggy scripts sometimes.
 ### File I/O
 
 ```js
-sys.exists(filename) // also sys.getFileContent
+sys.exists(filename) 
 ```
 Returns if the file exists.
 
