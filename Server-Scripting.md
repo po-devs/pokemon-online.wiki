@@ -2,24 +2,15 @@
 
 The script will execute in a global environment, and the return value of the initial execution is the ```script``` object.
 
-The following global properties exist:
 
-```js
-sys
-```
-Has all the various properties that call script functions.
+Some non-standard extensions to javascript are present. If you receive an error, you can get a backtrace using <error>.backtracetext. This is assigned when the exception is _thrown_ and it is a string separated with newlines '\n'.
 
-```js
-Qt
-```
-I don't know why we have this, but it's functions _should_ also be present on sys (unchecked.)
+Some functions are old and deprecated, they are not recommended for use but are listed here:
 
-```js
-SESSION
-```
-Something? not sure what it does.
 
 ## Script Functions
+
+The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
 
 ### Messages
 
