@@ -4,6 +4,12 @@ The script functions are properties of the sys object (with one or two exception
 
 Some are deprecated and should not be used in new code, those are listed [here](https://github.com/po-devs/pokemon-online/wiki/Deprecated-Server-Script-Functions).
 
+### Engine
+
+```js
+sys.enableStrict()
+```
+Changes a bunch of things to throw errors instead of warnings and may cause deprecated functions to stop working.
 
 ### Utility
 ```js
