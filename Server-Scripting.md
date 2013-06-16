@@ -70,7 +70,7 @@ sys.setAnnouncement(html, playerId)
 ```
 changes announcement. If optional playerId is not specified all players will see updated announcement.
 
-## Players
+### Players
 
 ```js
 sys.avatar(player_id)
@@ -326,7 +326,7 @@ sys.writeToFile(filename, content)
 ```
 clear the content of the file and write that.
 
-## Web
+### Web
 
 ```js
 sys.synchronousWebCall(url)
