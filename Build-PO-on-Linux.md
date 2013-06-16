@@ -1,6 +1,6 @@
 ## How to get:
-```
-user@hostname ~/ $ git clone git://github.com/po-devs/pokemon-online.git
+```bash
+user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
 ```
 
 ## Requirements:
