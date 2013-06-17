@@ -485,6 +485,8 @@ shuts down the server (after calling the serverShutDown() event).
 * `sys.updateRatings()`
 updates all ratings (has something to do with rating decay).
 
+* `sys.isServerPrivate()` If the server is private
+
 ###  Helpers
 
 * `sys.rand(min, max)`
