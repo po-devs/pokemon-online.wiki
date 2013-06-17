@@ -20,7 +20,9 @@ Cancels a timer function
 * `sys.unsetAllTimers()`
 Good for dealing with buggy scripts sometimes.
 
-* `sys.sha1(data)` Hashes the string
+* `sys.sha1(toHash)` Sha1 hashes the string
+* `sys.md4(toHash)` md4 hashes the string (not recommended)
+* `sys.md5(toHash)` md5 hashes the string
 
 * `sys.changeScript(newScript, triggerStartUp)`
 changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
@@ -478,7 +480,7 @@ will change given Pokémon's ability globally. ability_slot is either 0, 1, or 2
 * `sys.modifyTypeChart(attacker_type_id, defender_type_id, modifier)`
 will modify type chart for server. modifier must be one of the following strings"none", "ineffective", "normal", "effective".
 
-* `sys.reloadTiers()`
+* `sys.reloadTiers()` Reloads tier data from the tiers.xml file
 
 * `sys.shutDown()`
 shuts down the server (after calling the serverShutDown() event).
@@ -488,11 +490,21 @@ updates all ratings (has something to do with rating decay).
 
 * `sys.isServerPrivate()` If the server is private
 
+* `sys.dosChannel()` Returns the channel in which overactive messages are sent
+* `sys.changeDosChannel (newchanname)` Changes the channel in which overactive messages are sent
+
+* `sys.reloadDosSettings()` Reloads Anti-DOS settings from the config file
+* `sys.loadServerPlugin(path)` Loads the plugin and returns true on success.
+* `sys.unloadServerPlugin(name)` Unloads the plugin (by plugin name) and returns true on success
+* `sys.listPlugins()` List the server plugins loaded (by plugin names)
+* `sys.removePlugin(int index)` Removes the plugin (by index in the list of plugins, not by name)
+
 ###  Helpers
 
 * `sys.rand(min, max)`
 returns a random number between min inclusive and max exclusive (like rand(0, 4) will return 0, 1, 2 or 3).
-
+* `sys.time()`
+returns the number of seconds elapsed since 1 Jan 1970.
 * `Qt.lighter(color, factor)`
 * `Qt.darker(color, factor)`
 * `Qt.lightness(color)`
@@ -549,17 +561,8 @@ will force battle between 2 players.
 
 ###  Technical
 
-* `sys.memoryDump()` Returns a memory dump
-* `sys.dosChannel()` Returns the dos channel
-* `sys.changeDosChanne(newchanname)` Changes the dos channel
-* `sys.clearDosData()` 
-* `sys.reloadDosSettings()`
-* `sys.addPlugin(const QString &path)`
-* `sys.removePlugin(int index)`
-* `sys.listPlugins()`
-
-###  Other
-
-* `currentMod()` idk what this does
-* `currentModPath()` ^
-* `dataRepo()` ^
+* `sys.memoryDump()` Returns a memory dump (see what the server keeps in memory)
+* `sys.clearDosData()` Removes all overactive past data stored in the server
+* `currentMod()` Current pokemon mod loaded
+* `currentModPath()` Path to folder of the current pokemon mod loaded
+* `dataRepo()` Path to folder where all the server files are stored (typically './', but may be different when installed from a debian package)
