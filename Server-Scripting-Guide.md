@@ -54,7 +54,8 @@ It is recommended you avoid using globals, as there is no downside to avoiding t
     afterLogIn: function (src) 
     {
         sys.sendAll("Script: Hello " + sys.name(src) + ", how are you?");
-        sys.sendAll("You are the " + this.counter + (["st","nd","rd"][++this.counter] || "th") + " person to log in this script run!");
+        this.counter++;
+        sys.sendAll("You are the " + this.counter + (["st","nd","rd"][this.counter] || "th") + " person to log in this script run!");
     }
     ,
     beforeLogOut: function(src)
@@ -85,7 +86,9 @@ scripts.js
     utilities: sys.exec("utilities.js")
 });
 ```
-utilities.js:
+
+
+utilities.js
 ```
 ({
     formatNth: function (num)
