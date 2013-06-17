@@ -21,6 +21,18 @@ Good for dealing with buggy scripts sometimes.
 
 * `sys.sha1(data)` Hashes the string
 
+* `sys.changeScript(newScript, triggerStartUp)`
+changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
+
+* `sys.eval(script)`
+Runs the script given in parameter. Returns the result.
+
+* `sys.stopEvent()`
+if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example, if called in beforeChatMessage, the message of the player won't display. If called in beforeLogIn, the player won't be allowed to log in. If called in beforeChallengeIssued, the challenge won't be issued.
+
+* `sys.system(command)`
+Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. Definitely don't do anything stupid like `sys.system("rm *")` or whatever things someone says to do.**
+
 ###  File I/O
 
 * `sys.exists(filename) `
@@ -197,26 +209,11 @@ unbans a name.
 * `sys.updatePlayer(player_id)`
 updated changed player data for all player in server (after changing Pokémon with script for example, so the correct team is shown in the challenge window). This is not needed for changeInfo as is does that automatically.
 
-###  Scripting
-
-* `sys.changeScript(newScript, triggerStartUp)`
-changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
-
-
-* `sys.eval(script)`
-runs the script given in parameter. Returns the result.
-
-* `sys.stopEvent()`
-if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example, if called in beforeChatMessage, the message of the player won't display. If called in beforeLogIn, the player won't be allowed to log in. If called in beforeChallengeIssued, the challenge won't be issued.
-
-* `sys.system(command)`
-tell the underlying OS to run the command line.
-
 ###  Player Information
 
-* `sys.connections(ip)` Number of connections from this IP
+* `sys.connections(ip)` Number of connections from this IP.
 
-* `sys.numRegistered(id)`
+* `sys.numRegistered(ip)` Number of registered accounts on this IP.
 
 * `sys.ability(num)`
 returns ability name by its id.
