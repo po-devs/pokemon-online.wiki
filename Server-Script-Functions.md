@@ -26,7 +26,6 @@ changes the script with the content. Can be used with webCall or getFileContent 
 Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example, if called in beforeChatMessage, the message of the player won't display. If called in beforeLogIn, the player won't be allowed to log in. If called in beforeChallengeIssued, the challenge won't be issued.
-* `sys.os()` Server OS name
 * `sys.system(command)`
 Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. You can break your computer.**
 * `sys.get_output(command, callback, errback)`
@@ -373,8 +372,11 @@ creates an channel with that name. The channel won't be destroyed until one play
 * `sys.existChannel(channelName)`
 returns true if a channel with that name exists.
 * `sys.isInChannel(playerId, channelId)`
+Will return true when that player is in that channel, false otherwise.
 * `sys.isInSameChannel(player1, player2)`
+Will return true when player1 and player2 are in the same channel, false otherwise.
 * `sys.kick(playerId, channelId)`
+Kicks a player out of the given channel. This will NOT remove the tab in the players client; it will let the tab open with the message "You are not in the channel anymore" displayed.
 * `sys.playersOfChannel(channelId)`
 an array of players for a channel.
 * `sys.putInChannel(playerId, channelId)`
@@ -392,7 +394,7 @@ makes it so a specified weather is already in place when battle starts. This wea
 ###  Battles
 
 * `sys.forceBattle(player_id_1, player_id_2, clauses, mode, is_rated)`
-will force battle between 2 players.
+will force battle between 2 players. `clauses` is an integer between 1 and 511 (look at the server events page under the section "Battles" for more information). `mode` is 0 for Singles, 1 for Doubles and 2 for Triples. `ìs_rated` is either true or false whether the battle is rated (for ladder) or not. 
 
 ###  Technical
 
