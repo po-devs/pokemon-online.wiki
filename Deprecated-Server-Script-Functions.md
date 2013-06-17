@@ -1,3 +1,5 @@
+[Scripting](Scripts-Home)/[Server](Server-Scripting)/[Functions](Server-Script-Functions)/[Deprecated]()
+
 These functions are old and shouldn't be used, but they are kept so old scripts continues to work.
 
 ### Deprecated timer functions
@@ -21,20 +23,8 @@ The current, non-deprecated functions all start with a new argument `filename` w
 - `sys.getValKeys()` returns an array of keys stored (without values) in the registry.
 - `sys.removeVal(key)` deletes the variable in the registry.
 
-### Deprecated time function
-Deprecated in favor of JavaScript native code, e.g., `((+new Date)/1000)|0` or etc.
-* `sys.time()`
-returns the number of seconds elapsed since 1 Jan 1970.
-
-### Deprecated hashing functions
-MD5 has known security vulnerabilities, don't use.
-* `sys.md4`
-* `sys.md5`
-
-### Duiplicate functions
+### Duplicate functions
 Functions that for some reason already exist under another name.
 * `sys.getServerPlugins()`
-* `sys.loadServerPlugin(path)`
-* `sys.unloadServerPlugin(plugin)`
-
-
+* `sys.addPlugin(const QString &path)`
+* `sys.removePlugin(int index)`
