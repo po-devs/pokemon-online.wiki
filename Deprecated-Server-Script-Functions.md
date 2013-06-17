@@ -31,4 +31,10 @@ MD5 has known security vulnerabilities, don't use.
 * `sys.md4`
 * `sys.md5`
 
+### Duiplicate functions
+Functions that for some reason already exist under another name.
+* `sys.getServerPlugins()`
+* `sys.loadServerPlugin(path)`
+* `sys.unloadServerPlugin(plugin)`
+
 
