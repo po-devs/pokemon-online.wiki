@@ -211,6 +211,10 @@ calls the web url given with the args as POST arguments, and otherwise behaves t
 
 ## Information
 
+* `sys.connections(ip)` Number of connections from this IP
+
+* `sys.numRegistered(id)`
+
 * `sys.ability(num)`
 returns ability name by its id.
 
@@ -222,6 +226,8 @@ returns an array of users for that IP.
 
 * `sys.banList()`
 returns an array of banned user names.
+
+* `sys.dbAll()` Returns a list of all players in the database.
 
 * `sys.dbAuth(name)`
 returns the authority from the member in the database with that name.
@@ -246,6 +252,12 @@ Returns the amount of days until a player expires in the database.
 
 * `sys.dbExpiration()`
 Returns the amount of days that the account will stay if it's inactive.
+
+* `sys.dbDelete(name)` deletes a player
+
+* `sys.dbTempBanTime(name)` how long a player is banned for
+
+* `sys.dbAll()`
 
 * `sys.gen(pokenum)`
 gives the Pokémon's generation.
@@ -512,3 +524,17 @@ makes it so a specified weather is already in place when battle starts. This wea
 
 * `sys.forceBattle(player_id_1, player_id_2, clauses, mode, is_rated)`
 will force battle between 2 players.
+
+## Technical
+
+* `sys.memoryDump()` Returns a memory dump
+* `sys.dosChannel()` Returns the dos channel
+* `sys.changeDosChanne(newchanname)` Changes the dos channel
+* `sys.clearDosData()` 
+* `sys.reloadDosSettings()`
+
+## Other
+
+* `currentMod()` idk what this does
+* `currentModPath()` ^
+* `dataRepo()` ^
