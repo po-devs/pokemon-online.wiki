@@ -33,6 +33,8 @@ if called before an event occurs, if possible, stop the events from happening. I
 * `sys.system(command)`
 Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. You can break your computer.**
 
+*
+
 ###  File I/O
 
 * `sys.exists(filename) `
@@ -70,6 +72,8 @@ Returns an array of keys stored (without values) of the file.
 
 * `sys.exec(filename)`
 Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
+
+* `sys.import(filename)`
 
 ### Network I/O
 
