@@ -23,6 +23,7 @@
 These events have a beforeEvent and afterEvent version.
 
 ### Log on/off
+* `IPConnected(IP)` When an IP tries to interface with the server, before and information is sent/received, useful for anti-dos.
 * `LogIn(source)` When a player logs in.
 * `LogOut(source)` When a player logs out.
 
