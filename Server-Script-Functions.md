@@ -26,6 +26,7 @@ changes the script with the content. Can be used with webCall or getFileContent 
 Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example, if called in beforeChatMessage, the message of the player won't display. If called in beforeLogIn, the player won't be allowed to log in. If called in beforeChallengeIssued, the challenge won't be issued.
+* `sys.os()` Server OS name
 * `sys.system(command)`
 Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. You can break your computer.**
 * `sys.get_output(command, callback, errback)`
