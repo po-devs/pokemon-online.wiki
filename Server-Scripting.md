@@ -5,13 +5,16 @@ The script will execute in a global environment, and the return value of the ini
 
 Some non-standard extensions to javascript are present. If you receive an error, you can get a backtrace using <error>.backtracetext. This is assigned when the exception is _thrown_ and it is a string separated with newlines '\n'.
 
-## [Script Functions](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Functions)
-
+## Script Functions
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
 
-## [Script Events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
+[List of script functions](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Functions)
+
+## Script Events
 
 The script events are called upon the script object. These methods of the script object that are used by the scripengine are called "events". Some events may be stopped with `sys.stopEvent()`.
 
-## [Scripting Guide](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting-Guide)
-A basic tutorial on making a simple working script that shows some of the JavaScript concepts at work. 
+[List of script events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
+
+## Scripting Guide
+A [basic tutorial](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting-Guide) on making a simple working script that shows some of the JavaScript concepts at work. 
