@@ -1,4 +1,4 @@
-[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server Scripting](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/Functions
+[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/[Functions]()
 # Script Functions
 
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
