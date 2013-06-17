@@ -1,4 +1,4 @@
-[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/Server Scripting
+[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server]()
 
 # Script Environment
 
