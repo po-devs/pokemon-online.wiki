@@ -211,7 +211,7 @@ calls the web url given, and when the reply is received runs the script given in
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 
-## Information
+## Player Information
 
 * `sys.connections(ip)` Number of connections from this IP
 
@@ -259,16 +259,32 @@ Returns the amount of days that the account will stay if it's inactive.
 
 * `sys.dbTempBanTime(name)` how long a player is banned for
 
-* `sys.dbAll()`
-
-* `sys.gen(pokenum)`
-gives the Pokémon's generation.
 
 * `sys.getColor(id)`
 gets a user's hex code for color.
 
 * `sys.getTierList()`
 returns an array of tiers.
+
+* `sys.maxAuth(ip)`
+returns the maximum authority associated to that IP.
+
+
+
+* `sys.numPlayers()`
+returns the number of players online.
+
+* `sys.playerIds()`
+return an array containing the ids of all the players online. You can use this function in your sendall scripts, masskick, etc.
+
+* `sys.totalPlayersByTier(tier)`
+returns the total number of players that are ranked in that tier.
+
+## Game Information
+
+
+* `sys.gen(pokenum)`
+gives the Pokémon's generation.
 
 * `sys.hiddenPowerType(gen, hpdv, attdv, defdv, spddv, sattdv, sdefdv)`
 returns type id for given DVs.
@@ -278,9 +294,6 @@ returns the name of the item.
 
 * `sys.itemNum(name)`
 returns the number of the item.
-
-* `sys.maxAuth(ip)`
-returns the maximum authority associated to that IP.
 
 * `sys.move(num)`
 returns the name of the move.
@@ -293,12 +306,6 @@ returns the corresponding nature.
 
 * `sys.natureNum(name)`
 returns the number corresponding to that nature.
-
-* `sys.numPlayers()`
-returns the number of players online.
-
-* `sys.playerIds()`
-return an array containing the ids of all the players online. You can use this function in your sendall scripts, masskick, etc.
 
 * `sys.pokeAbility(poke_id, slot, gen)`
 returns id of an ability that Pokémon can have. slot is either 0, 1, or 2 (which ability to return). gen is optional and last gen is used when omitted. Will return undefined if Pokémon is unknown or slot is out of range.
@@ -315,9 +322,6 @@ returns Pokémon's primary type id. If optional gen is not specified last suppor
 * `sys.pokeType2(pokeId, gen)`
 returns Pokémon's secondary type id. If optional gen is not specified last supported Generation will be used. Returns 17 (i.e. type() from it would be "???") if there is none.
 
-* `sys.totalPlayersByTier(tier)`
-returns the total number of players that are ranked in that tier.
-
 * `sys.type(id)`
 returns Pokémon type's display name by id.
 
@@ -329,6 +333,7 @@ returns weather name by id.
 
 * `sys.weatherNum(weatherName)`
 returns weather id by name. weatherName can be "hailstorm", "rain", "sandstorm", "sunny", and "normal".
+
 
 ## Team
 
