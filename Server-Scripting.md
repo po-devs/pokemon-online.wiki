@@ -18,3 +18,10 @@ The script events are called upon the script object. These methods of the script
 
 ## Scripting Guide
 A [basic tutorial](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting-Guide) on making a simple working script that shows some of the JavaScript concepts at work. 
+
+## Script Snippets
+A list of sample script tips, other than the one in the basic tutorial:
+- Colored Text
+- Creating Constants
+- Handling player commands
+- Command Cooldown
