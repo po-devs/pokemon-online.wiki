@@ -97,3 +97,4 @@ utilities.js
     }
 });
 ```
+You could also do this dynamically by using `script[name] = sys.exec(name + ".js")` etc.
