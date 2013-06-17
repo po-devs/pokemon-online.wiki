@@ -60,6 +60,7 @@ SelfKO = 256 (1 << 8) 0b-0001-0000-0000
 * `SpectateBattle(source, battler1, battler2)`
 
 ### Player
+* `NewPM(source)` When a player pms another player and the PM window is opened for the first time. source is the player sending the message
 * `ChangeTeam(source)` When a player changes teams.
 * `ChangeTier(source, team, oldtier, newtier)` When a player changes tiers. Stoppable(?) event.
 * `PlayerAway(source, away)` When a player goes or comes back from away. away is set to true or false, depending on if the players goes away or not.
