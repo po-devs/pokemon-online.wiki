@@ -44,7 +44,6 @@ Writes ```object``` to ```filename``` after serializing and compressing at compr
 * `sys.readObject(filename)`
 Reads an object from ```filename```
 
-
 * `sys.getVal(file, key)`
 Returns the variable stored in the file with that key.
 
@@ -59,6 +58,23 @@ Returns an array of keys stored (without values) of the file.
 
 * `sys.exec(filename)`
 Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
+
+### Network I/O
+
+* `sys.synchronousWebCall(url)`
+calls the web url given, waits for the reply, and returns the reply.
+
+* `sys.synchronousWebCall(url, args)`
+calls the web url given with the args as POST arguments, waits for the reply, and returns the reply.
+
+* `sys.webCall(url, script)`
+calls the web url given, and when the reply is received runs the script given in parameter. At that moment the variable "resp" will contain the response of the web server.
+
+* `sys.webCall(url, script, args)`
+calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
+
+* `sys.hostName(player_ip, name)`
+Works like webCall. This functions returns the hostName of the player.
 
 ###  Messages
 
@@ -143,8 +159,7 @@ returns the id of the player with that name.
 * `sys.ip(player_id)`
 returns the IP of that player
 
-* `sys.hostName(player_ip, name)`
-Works like webCall. This functions returns the hostName of the player.
+
 
 * `sys.kick(player_id)`
 kicks that player.
@@ -196,20 +211,6 @@ if called before an event occurs, if possible, stop the events from happening. I
 
 * `sys.system(command)`
 tell the underlying OS to run the command line.
-
-###  Web
-
-* `sys.synchronousWebCall(url)`
-calls the web url given, waits for the reply, and returns the reply.
-
-* `sys.synchronousWebCall(url, args)`
-calls the web url given with the args as POST arguments, waits for the reply, and returns the reply.
-
-* `sys.webCall(url, script)`
-calls the web url given, and when the reply is received runs the script given in parameter. At that moment the variable "resp" will contain the response of the web server.
-
-* `sys.webCall(url, script, args)`
-calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 
 ###  Player Information
 
