@@ -12,3 +12,6 @@ The script functions are properties of the sys object (with one or two exception
 ## [Script Events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
 
 The script events are called upon the script object. These methods of the script object that are used by the scripengine are called "events". Some events may be stopped with `sys.stopEvent()`.
+
+## [Scripting Guide](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting-Guide)
+A basic tutorial on making a simple working script that shows some of the JavaScript concepts at work. 
