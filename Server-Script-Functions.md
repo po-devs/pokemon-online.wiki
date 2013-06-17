@@ -30,6 +30,8 @@ Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example, if called in beforeChatMessage, the message of the player won't display. If called in beforeLogIn, the player won't be allowed to log in. If called in beforeChallengeIssued, the challenge won't be issued.
 
+* `sys.os()` Server OS name
+
 * `sys.system(command)`
 Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. You can break your computer.**
 
@@ -126,6 +128,7 @@ sends a message only to the mainchat of that player. If optional channelId is no
 changes announcement. If optional playerId is not specified all players will see updated announcement.
 
 ###  Players
+* `sys.os(player)` Player's OS name
 
 * `sys.avatar(player_id)`
 returns player's avatar id. Will return null if player is not logged it.
