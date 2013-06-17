@@ -61,5 +61,6 @@ SelfKO = 256 (1 << 8) 0b-0001-0000-0000
 * `ChangeTeam(source)` When a player changes teams.
 * `ChangeTier(source, team, oldtier, newtier)` When a player changes tiers. Stoppable(?) event.
 * `PlayerAway(source, away)` When a player goes or comes back from away. away is set to true or false, depending on if the players goes away or not.
-* `PlayerBan(source, dest)` When a player is banned.
-* `PlayerKick(source, dest)` When a player is kicked.
+* `PlayerBan(source, dest)` When player source bans dest
+* `PlayerKick(source, dest)` When player source kicks dest
+* `PlayerRegister(playerID)` When a player registers
