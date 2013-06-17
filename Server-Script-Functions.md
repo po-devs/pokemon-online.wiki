@@ -19,6 +19,8 @@ Cancels a timer function
 * `sys.unsetAllTimers()`
 Good for dealing with buggy scripts sometimes.
 
+* `sys.sha1(data)` Hashes the string
+
 ### File I/O
 
 * `sys.exists(filename) `
