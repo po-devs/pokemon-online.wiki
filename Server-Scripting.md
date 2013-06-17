@@ -1,3 +1,5 @@
+[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/Server Scripting
+
 # Script Environment
 
 The script will execute in a global environment, and the return value of the initial execution is the ```script``` object.
