@@ -33,7 +33,9 @@ if called before an event occurs, if possible, stop the events from happening. I
 * `sys.system(command)`
 Tell the underlying OS to run the command line. **WARNING: Please know what the \*\*\*\*  you're doing before you use this. You can break your computer.**
 
-*
+* `sys.get_output(command, callback, errback)`
+* `sys.list_processes()`
+* `sys.kill_processes()`
 
 ###  File I/O
 
