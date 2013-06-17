@@ -1,3 +1,4 @@
+[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/Events
 ### Basic
 
 * `loadScript: function ()` When the script is loaded, can be stopped with sys.stopEvent();
