@@ -4,12 +4,12 @@ The script functions are properties of the sys object (with one or two exception
 
 Some are deprecated and should not be used in new code, those are listed [here](https://github.com/po-devs/pokemon-online/wiki/Deprecated-Server-Script-Functions).
 
-### Engine
+###  Engine
 
 * `sys.enableStrict()`
 Changes a bunch of things to throw errors instead of warnings and may cause deprecated functions to stop working.
 
-### Utility
+###  Utility
 * `timerID = sys.setTimer(call, time, repeats)`
 Calls the code in ```call``` after ```time``` milliseconds. If ```repeats``` is true then this call repeats itself until unset. Gives a ```timerID``` that can be used to unset the timer.
 
@@ -21,7 +21,7 @@ Good for dealing with buggy scripts sometimes.
 
 * `sys.sha1(data)` Hashes the string
 
-### File I/O
+###  File I/O
 
 * `sys.exists(filename) `
 Returns if the file exists.
@@ -60,7 +60,7 @@ Returns an array of keys stored (without values) of the file.
 * `sys.exec(filename)`
 Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
 
-### Messages
+###  Messages
 
 * `sys.clearChat()`
 Clears server's message window.
@@ -91,7 +91,7 @@ sends a message only to the mainchat of that player. If optional channelId is no
 * `sys.setAnnouncement(html, playerId)`
 changes announcement. If optional playerId is not specified all players will see updated announcement.
 
-### Players
+###  Players
 
 * `sys.avatar(player_id)`
 returns player's avatar id. Will return null if player is not logged it.
@@ -182,7 +182,7 @@ unbans a name.
 * `sys.updatePlayer(player_id)`
 updated changed player data for all player in server (after changing Pokémon with script for example, so the correct team is shown in the challenge window). This is not needed for changeInfo as is does that automatically.
 
-## Scripting
+###  Scripting
 
 * `sys.changeScript(newScript, triggerStartUp)`
 changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
@@ -197,7 +197,7 @@ if called before an event occurs, if possible, stop the events from happening. I
 * `sys.system(command)`
 tell the underlying OS to run the command line.
 
-### Web
+###  Web
 
 * `sys.synchronousWebCall(url)`
 calls the web url given, waits for the reply, and returns the reply.
@@ -211,7 +211,7 @@ calls the web url given, and when the reply is received runs the script given in
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 
-## Player Information
+###  Player Information
 
 * `sys.connections(ip)` Number of connections from this IP
 
@@ -280,7 +280,7 @@ return an array containing the ids of all the players online. You can use this f
 * `sys.totalPlayersByTier(tier)`
 returns the total number of players that are ranked in that tier.
 
-## Game Information
+###  Game Information
 
 
 * `sys.gen(pokenum)`
@@ -335,7 +335,7 @@ returns weather name by id.
 returns weather id by name. weatherName can be "hailstorm", "rain", "sandstorm", "sunny", and "normal".
 
 
-## Team
+###  Team
 
 * `sys.changePokeAbility(player_id, team, slot, ability_num)`
 Changes ability of a Pokémon in selected slot.
@@ -427,7 +427,7 @@ Returns the nature of the Pokémon in that slot.
 * `sys.teamPokeNick(player_id, team, pokeslot)`
 Returns Pokémon's nickname.
 
-## Server management and configuration
+###  Server management and configuration
 
 These functions affect server globally.
 
@@ -478,12 +478,12 @@ shuts down the server (after calling the serverShutDown() event).
 * `sys.updateRatings()`
 updates all ratings (has something to do with rating decay).
 
-## Helpers
+###  Helpers
 
 * `sys.rand(min, max)`
 returns a random number between min inclusive and max exclusive (like rand(0, 4) will return 0, 1, 2 or 3).
 
-## Channels
+###  Channels
 
 It is advised to allow the user to have at least one channel open at all times. Naturally, the server won't allow a user to leave a channel if it's the last channel open, but it's possible with scripts. If a user has no channel open, he has a blank screen replacing main chat, players list, and battles list, and it's not very nice.
 
@@ -517,7 +517,7 @@ an array of players for a channel.
 * `sys.putInChannel(playerId, channelId)`
 forces a player to join a channel. Will bypass the 7 channels limit.
 
-## Battle setup
+###  Battle setup
 
 Use these functions ONLY in battleSetup event and only with battle_id it'll pass to you. Otherwise things will break.
 
@@ -527,12 +527,12 @@ will apply status condition to first player if to_first_player is true. To secon
 * `sys.prepareWeather(battle_id, weather_id)`
 makes it so a specified weather is already in place when battle starts. This weather will not end by itself but still can be changed with weather changing moves.
 
-## Battles
+###  Battles
 
 * `sys.forceBattle(player_id_1, player_id_2, clauses, mode, is_rated)`
 will force battle between 2 players.
 
-## Technical
+###  Technical
 
 * `sys.memoryDump()` Returns a memory dump
 * `sys.dosChannel()` Returns the dos channel
@@ -540,7 +540,7 @@ will force battle between 2 players.
 * `sys.clearDosData()` 
 * `sys.reloadDosSettings()`
 
-## Other
+###  Other
 
 * `currentMod()` idk what this does
 * `currentModPath()` ^
