@@ -537,6 +537,9 @@ will force battle between 2 players.
 * `sys.changeDosChanne(newchanname)` Changes the dos channel
 * `sys.clearDosData()` 
 * `sys.reloadDosSettings()`
+* `sys.addPlugin(const QString &path)`
+* `sys.removePlugin(int index)`
+* `sys.listPlugins()`
 
 ###  Other
 
