@@ -1,3 +1,4 @@
+[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/[Guide]()
 When you enter the initial evaluation, the last statement is returned to the scriptengine and used as the `script` object.
 
 Here is an example script that does nothing but shows the recommended base for further scripting:
