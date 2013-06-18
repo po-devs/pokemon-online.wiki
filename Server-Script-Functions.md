@@ -381,7 +381,7 @@ Kicks a player out of the given channel. This will NOT remove the tab in the pla
 * `sys.playersOfChannel(channelId)`
 an array of players for a channel.
 * `sys.putInChannel(playerId, channelId)`
-forces a player to join a channel. Will bypass the 7 channels limit. It should be noted that `sys.putInChannel()` will call the ChannelJoin events and will therefore not bypass restrictions defined in those events (for example blocking normal users from joining a staff channeleven if you use this function).
+forces a player to join a channel. Will bypass the 7 channels limit. It should be noted that `sys.putInChannel()` will call the ChannelJoin events and will therefore not bypass restrictions defined in those events (for example blocking normal users from joining a staff channel even if you use this function).
 
 ###  Battle setup
 
