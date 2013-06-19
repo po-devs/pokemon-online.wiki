@@ -163,7 +163,7 @@ number of rated battles player did.
 * `sys.ratedBattles(name, tier)`
 number of rated battles player did in a given tier.
 * `sys.tempBan(name, duration)`
-Bans someone for duration. duration is given in minutes.
+Bans someone for `duration`. `duration` is given in minutes.
 * `sys.tier(player_id, team)`
 returns the tier of that player.
 * `sys.unban(player_name)`
@@ -236,7 +236,7 @@ returns the number corresponding to that nature.
 * `sys.pokeAbility(poke_id, slot, gen)`
 returns id of an ability that Pokémon can have. slot is either 0, 1, or 2 (which ability to return). gen is optional and last gen is used when omitted. Will return undefined if Pokémon is unknown or slot is out of range.
 * `sys.pokeBaseStats(pokeNum)`
-Return an array of baseStats for pokeNum
+Return an array of baseStats for `pokeNum`
 * `sys.pokemon(num)`
 returns the name of the Pokémon.
 * `sys.pokeNum(name)`
@@ -278,11 +278,11 @@ Changes the Pokémon in that slot (eg 150 = Mewtwo), slots range from 0 to 5.
 * `sys.changePokeShine(player_id, team, slot, new_value)`
 new_value is either true or false.
 * `sys.changePokeHp(playerId, team, slot, hp)`
-Changes hp stat of pokemon in slot, on team of playerId to hp
+Changes hp stat of pokemon in `slot`, on `team` of `playerId` to `hp`
 * `sys.changePokeStatus(playerId, team, slot, status)`
-Changes status of pokemon in slot, on team of playerId to status
+Changes status of pokemon in `slot`, on `team` of `playerId` to `status`
 * `sys.changePokePP(playerId, team, slow, moveslot, pp)`
-Changes PP of move in moveslot of pokemon in slot, on team of playerId to pp
+Changes PP of move in `moveslot` of pokemon in `slot`, on `team` of `playerId` to `pp`
 * `sys.compatibleAsDreamWorldEvent(player_id, team, slot)`
 Checks if the Pokémon is a valid male DW Pokémon (no breeding moves).
 * `sys.hasDreamWorldAbility(player_id, team, index)`
@@ -324,15 +324,15 @@ Returns the nature of the Pokémon in that slot.
 * `sys.teamPokeNick(player_id, team, pokeslot)`
 Returns Pokémon's nickname.
 * `sys.teamPokeStat(playerId, team, slot, stat)`
-Return value of stat of pokemon in slot on team of playerId
+Return value of `stat` of pokemon in `slot` on `team` of `playerId`
 * `sys.teamPokeHP(playerId, team, slot)`
-Return HP of pokemon in slot on team of playerId
+Return HP of pokemon in `slot` on `team` of `playerId`
 * `sys.teamPokeStatus(playerId, team, slot)`
-Return status of pokemon in slot on team of playerId
+Return status of pokemon in `slot` on `team` of `playerId`
 * `sys.teamPokePP(playerId, team, slot, moveslot)`
-Return PP of move in moveslot of pokemon in slot on team of playerId
+Return PP of move in `moveslot` of pokemon in `slot` on `team` of `playerId`
 * `sys.swapPokemons(playerId, team, slot1, slot2)`
-Swaps the pokemon in slot1 for the pokemon in slot2 on team of playerId
+Swaps the pokemon in `slot1` for the pokemon in `slot2` on `team` of `playerId`
 
 ###  Server management and configuration
 
