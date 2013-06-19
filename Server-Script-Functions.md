@@ -411,6 +411,10 @@ makes it so a specified weather is already in place when battle starts. This wea
 
 * `sys.forceBattle(player_id_1, player_id_2, clauses, mode, is_rated)`
 will force battle between 2 players. `clauses` is an integer between 1 and 511 (look at the server events page under the section "Battles" for more information). `mode` is 0 for Singles, 1 for Doubles and 2 for Triples. `ìs_rated` is either true or false whether the battle is rated (for ladder) or not. 
+* `sys.battlingIds()`
+Returns an array of active battle IDs
+* `sys.prepareItems(battleId, playerslot, items)`
+Gives items to players before a battle starts (Be careful with this as players on < 2.0.07 clients will crash when given items). battleid is the battle you want to give the items to, playerslot is which player you want to give them to and items is a list of items you want to give (e.g. {"124":3} gives 3 sacred ash) Item ids are available in db/items/items.txt or using the sys.itemNum function. 
 
 ###  Technical
 
