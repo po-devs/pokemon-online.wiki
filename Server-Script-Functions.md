@@ -60,6 +60,18 @@ Returns an array of keys stored (without values) of the file.
 * `sys.exec(filename)`
 Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
 * `sys.import(filename)`
+* `sys.zip(file, dir)`
+Puts all the files (not any directories though...) from directory dir into a zipfile named file.
+* `sys.extractZip(file, dir)`
+Extracts zip file file. dir is an optional parameter to extract into a specific directory.
+* `sys.makeDir(name)`
+Makes a directory with name name
+* `sys.removeDir(name)`
+Deletes empty directory name
+* `sys.getCurrentDir()`
+Returns the absolute path for the directory the client is saved in
+* `sys.filesForDirectory(dir)`
+Return an array of files that are located in dir
 
 ### Network I/O
 
@@ -150,6 +162,8 @@ returns the ranking of that player for that tier.
 number of rated battles player did.
 * `sys.ratedBattles(name, tier)`
 number of rated battles player did in a given tier.
+* `sys.tempBan(name, duration)`
+Bans someone for duration. duration is given in minutes.
 * `sys.tier(player_id, team)`
 returns the tier of that player.
 * `sys.unban(player_name)`
