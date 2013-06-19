@@ -27,7 +27,7 @@ Called when the client is about to send a chat message. Stoppable.
 * `ChannelMessage(message, channel, html)`
 Called before the client prints a channel message. Stoppable. This event is even called if the target is ignored. It is also called when using client.printChannelMessage() (be aware of that)
 * `NewMessage(message, html)`
-Gets called before a global message is received. `message`` is the message itself and `html is a booleon (true/false) representing whether or not it's a html message. Stoppable Event.
+Gets called before a global message is received. `message` is the message itself and `html is a booleon (true/false) representing whether or not it's a html message. Stoppable Event.
 
 
 ### Private Messages
