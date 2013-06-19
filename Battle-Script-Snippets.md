@@ -1,6 +1,6 @@
 [Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Battle](https://github.com/po-devs/pokemon-online/wiki/Battle-Scripting)/[Snippets]()
 
-# Pre-Battle Message
+## Pre-Battle Message
 Using this sample will enable you to send a message before the battle starts, instead of only afterwards.
 
 ```
