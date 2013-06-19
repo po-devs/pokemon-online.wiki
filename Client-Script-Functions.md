@@ -18,6 +18,20 @@ Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example stops your messages being sent in the beforeSendMessage event or stops another player's from been displayed through the beforeChannelMessage event.
 
+### Helpers
+* `sys.isSafeScripts()`
+Whether the script is using safe scripts.
+* `sys.showingWarnings()`
+Whether the script is showing warnings.
+* `sys.rand(min, max)`
+Returns an integer value between min (inclusive) and max (exclusive).
+* `sys.time()`
+Returns the number of seconds since 1 Jan 1070. 
+* `sys.validColor(color)`
+determines whether color is a valid hexadecimal string (eg #123456 is valid, #5Y6789 is not)
+* `sys.hexColor(color)`
+Converts a color (such as 'red') into a hexadecimal color. 
+
 ###  File I/O
 * `sys.writeToFile(filename, content)`
 Writes ```content``` to the file at ```filename```. Will remove any existing content.
@@ -62,3 +76,52 @@ calls the web url given, and when the reply is received runs the script given in
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 
+### Messages
+* `client.printLine(line)`
+Prints the text specified in all channels.
+* `client.printHtml(html)`
+Prints the html text specified.
+* `client.printChannelMessage(message, channelId, html)`
+Prints a message in the specified channel. HTML is optional. Be aware that this function calls the ChannelMessage event. Wrong use of both (the event and the function) combined can lead to infinite loops which will make your client crash!
+* `client.sendText()`
+Sends the text in the current chat window. 
+
+### Players
+* `client.playerExist(id)`
+Returns true if a player with that id exists on the server, false otherwise.
+* `client.name(id)`
+Gets the name of the player on the server with that id. Returns "~Unknown~" if not online.
+* `client.id(name)`
+Returns the id of a player name.
+* `client.auth(id)`
+Returns the authority level of a player on the server (returns undefined if the player is offline).
+* `client.isIgnored(id)`
+Returns true if the player you specified is ignored, false otherwise.
+* `client.color(id)`
+Returns the colour of a player.
+* `client.tiers(id)`
+Returns the tiers that a player is currently in.
+
+### Own Client
+These functions will only affect yourself.
+
+* `client.cancelFindBattle(verbose)` 
+Cancels finding a battle.
+* `client.hasChannel(channelid)`
+Returns true if you are currently in the channel with the specified channelid, false otherwise.
+* `client.ownName()`
+Returns the name you are currently on.
+* `client.battling()`
+Returns true if you are battling, false otherwise.
+* `client.busy()`
+Returns true if you are busy (ie unable to accept challenges), false otherwise.
+* `client.away()`
+Returns true if you are on idle, false otherwise.
+* `client.currentChannel()`
+Returns the id of the channel you are currently on.
+* `client.ownId()`
+Returns your own player id.
+* `client.ownAuth()`
+Returns your own authority level.
+* `client.defaultChannel()`
+Returns the name of your default channel.
