@@ -1,3 +1,5 @@
+[Scripting](Scripts-Home)/[Client](Client-Scripting)/[Events]()
+
 ### Client
 * `stepEvent()`
 This event is called every second.
