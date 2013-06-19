@@ -235,6 +235,8 @@ returns the corresponding nature.
 returns the number corresponding to that nature.
 * `sys.pokeAbility(poke_id, slot, gen)`
 returns id of an ability that Pokémon can have. slot is either 0, 1, or 2 (which ability to return). gen is optional and last gen is used when omitted. Will return undefined if Pokémon is unknown or slot is out of range.
+* `sys.pokeBaseStats(pokeNum)`
+Return an array of baseStats for pokeNum
 * `sys.pokemon(num)`
 returns the name of the Pokémon.
 * `sys.pokeNum(name)`
@@ -275,6 +277,12 @@ Changes the nature of a Pokémon in selected slot.
 Changes the Pokémon in that slot (eg 150 = Mewtwo), slots range from 0 to 5.
 * `sys.changePokeShine(player_id, team, slot, new_value)`
 new_value is either true or false.
+* `sys.changePokeHp(playerId, team, slot, hp)`
+Changes hp stat of pokemon in slot, on team of playerId to hp
+* `sys.changePokeStatus(playerId, team, slot, status)`
+Changes status of pokemon in slot, on team of playerId to status
+* `sys.changePokePP(playerId, team, slow, moveslot, pp)`
+Changes PP of move in moveslot of pokemon in slot, on team of playerId to pp
 * `sys.compatibleAsDreamWorldEvent(player_id, team, slot)`
 Checks if the Pokémon is a valid male DW Pokémon (no breeding moves).
 * `sys.hasDreamWorldAbility(player_id, team, index)`
@@ -315,6 +323,16 @@ Returns the move of the Pokémon of the team of that player (slots start from 0)
 Returns the nature of the Pokémon in that slot.
 * `sys.teamPokeNick(player_id, team, pokeslot)`
 Returns Pokémon's nickname.
+* `sys.teamPokeStat(playerId, team, slot, stat)`
+Return value of stat of pokemon in slot on team of playerId
+* `sys.teamPokeHP(playerId, team, slot)`
+Return HP of pokemon in slot on team of playerId
+* `sys.teamPokeStatus(playerId, team, slot)`
+Return status of pokemon in slot on team of playerId
+* `sys.teamPokePP(playerId, team, slot, moveslot)`
+Return PP of move in moveslot of pokemon in slot on team of playerId
+* `sys.swapPokemons(playerId, team, slot1, slot2)`
+Swaps the pokemon in slot1 for the pokemon in slot2 on team of playerId
 
 ###  Server management and configuration
 
@@ -415,6 +433,8 @@ will force battle between 2 players. `clauses` is an integer between 1 and 511 (
 Returns an array of active battle IDs
 * `sys.prepareItems(battleId, playerslot, items)`
 Gives items to players before a battle starts (Be careful with this as players on < 2.0.07 clients will crash when given items). battleid is the battle you want to give the items to, playerslot is which player you want to give them to and items is a list of items you want to give (e.g. {"124":3} gives 3 sacred ash) Item ids are available in db/items/items.txt or using the sys.itemNum function. 
+* `sys.setTeamToBattleTeam(playerId, team, battleId)`
+Sets the team of playerId of the team they had at the end of battleId. Only works when used in beforeBattleEnded. For example if at the end of the battle he had 5 pokemon koed, then at the next battle he'll only have one pokemon not koed
 
 ###  Technical
 
