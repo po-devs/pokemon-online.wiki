@@ -11,4 +11,4 @@ onTierNotification: function (tier) {
 });
 ```
 
-We can use the ```onTierNotification``` event since it's something that happens once at the beginning of every battle. You can replace the ```"hello"``` in ```battle.battleMessage(battle.id, "hello");``` with whatever you'd like, as long as there are quotes surrounding it.
+We can use the `onTierNotification` event since it's something that happens once at the beginning of every battle. You can replace the `"hello"` in `battle.battleMessage(battle.id, "hello");` with whatever you'd like, as long as there are quotes surrounding it.
