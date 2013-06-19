@@ -61,17 +61,17 @@ Returns an array of keys stored (without values) of the file.
 Executes a file as javascript. This has advantages in that it properly handles backtraces, whereas evaluating code read from a file does not.
 * `sys.import(filename)`
 * `sys.zip(file, dir)`
-Puts all the files (not any directories though...) from directory dir into a zipfile named file.
+Puts all the files (not any directories though...) from directory `dir` into a zipfile named `file`.
 * `sys.extractZip(file, dir)`
-Extracts zip file file. dir is an optional parameter to extract into a specific directory.
+Extracts zip file `file`. `dir` is an optional parameter to extract into a specific directory.
 * `sys.makeDir(name)`
-Makes a directory with name name
+Makes a directory with name `name`
 * `sys.removeDir(name)`
-Deletes empty directory name
+Deletes empty directory `name`
 * `sys.getCurrentDir()`
 Returns the absolute path for the directory the client is saved in
 * `sys.filesForDirectory(dir)`
-Return an array of files that are located in dir
+Return an array of files that are located in `dir`
 
 ### Network I/O
 
