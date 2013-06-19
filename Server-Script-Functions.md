@@ -76,6 +76,8 @@ Works like webCall. This functions returns the hostName of the player.
 
 ###  Messages
 
+* `sys.broadcast(message, channel, sender, html, target)`
+
 * `sys.clearChat()`
 Clears server's message window.
 * `sys.changeAnnouncement(html)`
