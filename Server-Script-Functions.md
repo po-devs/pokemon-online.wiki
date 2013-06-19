@@ -432,9 +432,9 @@ will force battle between 2 players. `clauses` is an integer between 1 and 511 (
 * `sys.battlingIds()`
 Returns an array of active battle IDs
 * `sys.prepareItems(battleId, playerslot, items)`
-Gives items to players before a battle starts (Be careful with this as players on < 2.0.07 clients will crash when given items). battleid is the battle you want to give the items to, playerslot is which player you want to give them to and items is a list of items you want to give (e.g. {"124":3} gives 3 sacred ash) Item ids are available in db/items/items.txt or using the sys.itemNum function. 
+Gives items to players before a battle starts (Be careful with this as players on < 2.0.07 clients will crash when given items). `battleId` is the battle you want to give the items to, `playerslot` is which player you want to give them to and `items` is a list of items you want to give (e.g. {"124":3} gives 3 sacred ash) Item ids are available in db/items/items.txt or using the sys.itemNum function. 
 * `sys.setTeamToBattleTeam(playerId, team, battleId)`
-Sets the team of playerId of the team they had at the end of battleId. Only works when used in beforeBattleEnded. For example if at the end of the battle he had 5 pokemon koed, then at the next battle he'll only have one pokemon not koed
+Sets the team of `playerId` of the `team` they had at the end of `battleId`. Only works when used in beforeBattleEnded. For example if at the end of the battle he had 5 pokemon koed, then at the next battle he'll only have one pokemon not koed
 
 ###  Technical
 
