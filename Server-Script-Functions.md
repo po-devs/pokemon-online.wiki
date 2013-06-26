@@ -378,6 +378,10 @@ updates all ratings (has something to do with rating decay).
 * `sys.listPlugins()` List the server plugins loaded (by plugin names)
 * `sys.removePlugin(int index)` Removes the plugin (by index in the list of plugins, not by name)
 
+### SQL
+* `sys.sql(command)` Executes a sql command and returns the result
+* `sys.sql(command, params)` Same, but `params` is used to add parameters to the command, that you want the sql engine to escape appropriately. If `params` is an array, all the '?' in `command` are replaced in order with the values of the array. If `params` is an object, all the :xxxXxxx in `command` are replaced by value with the key xxxXxxx. For example: `sys.sql('INSERT INTO mytable(name, attribute) VALUES(:name, :attribute)', {'name': 'crystal', 'attribute':'cutie'})` or `sys.sql('INSERT INTO mytable(name, attribute) VALUES(?, ?)', ['crystal', 'cutie'])` are equivalent.
+
 ###  Helpers
 
 * `sys.rand(min, max)`
