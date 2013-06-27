@@ -8,5 +8,32 @@ The default client has no way of accepting client scripts right away. The necess
 * Click Add Plugin and open ClientScripting.dll/ClientScripting.so (depending on your Operating System)
 * Back on the Pokémon Online client, click Plugins again, and this time click Script Window
 
-This window is where scripts are going to be given to the client. Once the window is closed, the client will run every command inside it, and eventually return errors.
+This window is where scripts are going to be given to the client. Once the window is closed, the client will run every command inside it, and eventually return errors. Client scripting uses JavaScript, so any function and method native to JavaScript will work for Pokémon Online scripts, as well as any of [these functions](Client-Script-Functions).  
 In order to accomplish something more complex than simply running each command once, events can be used: with these, it's possible to make the client run certain parts of code every time an event is triggered, for example every time it receives a PM. Consult [this list](Client-Script-Events) for every event available to client scripts.
+
+Actually using events looks like this:  
+
+    events = ({
+        eventName1: function(parameters) {
+            actual code
+        },
+        eventName2: function(parameters) {
+            more code
+        }
+    })
+
+Note that you cannot put anything after this block. If you do need functions or variables, put them above the ({ }) part.
+
+### Some examples
+A very simple script that lets you reconnect to the server you're on, in case of lag or disconnects.
+
+    events = ({
+        beforeSendMessage: function(message, channel) {
+            if (message === "reconnect") {
+                sys.stopEvent();
+                client.reconnect();
+            }
+        }
+    })
+
+Every time you try and send "reconnect" from your client, it will stop that message from being sent, then force a connection retry to the server you're on.
