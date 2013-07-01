@@ -40,6 +40,7 @@ Every time you try and send "reconnect" from your client, it will stop that mess
 
 
 For commands a little more complicated, you can try using a handler like this
+
     events = ({
         beforeSendMessage: function(message, channel) {
         }
