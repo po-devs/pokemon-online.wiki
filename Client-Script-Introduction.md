@@ -39,7 +39,7 @@ A very simple script that lets you reconnect to the server you're on, in case of
 Every time you try and send "reconnect" from your client, it will stop that message from being sent, then force a connection retry to the server you're on.
 
 
-For commands a little more complicated, you can try using a handler like this
+If you want a better way to recognize commands, you can try using a handler like this
 
     events = ({
         beforeSendMessage: function(message, channel) {
