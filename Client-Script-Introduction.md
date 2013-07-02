@@ -43,5 +43,23 @@ For commands a little more complicated, you can try using a handler like this
 
     events = ({
         beforeSendMessage: function(message, channel) {
+            var command;
+            var commandData;
+            if (message.substr(0,1) === "/") {
+                command = message.substr(1);
+                var index = command.indexOf(" ");
+                if (index != -1) {
+                    commandData = command.substr(index + 1);
+                    command =  command.substr(0, index).toLowerCase();
+                }
+                else {
+                    commandData = "";
+                    command = command.toLowerCase();
+                }
+            }
+            // Insert more stuff at this point
         }
     })
+
+If you put that at the top of the `beforeSendMessage` block, every message you send that has "/" as its first character will be treated as a command, using the same format as server commands.  
+You can then use lines such as `if (command === "reconnect")` to easily create client commands. Remember to use `sys.stopEvent();` in every command and to end it with a `return;` or you might accidentally trigger more than you intended to.
