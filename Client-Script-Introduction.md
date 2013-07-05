@@ -63,5 +63,3 @@ If you want a better way to recognize commands, you can try using a handler like
 
 If you put that at the top of the `beforeSendMessage` block, every message you send that has "/" as its first character will be treated as a command, using the same format as server commands.  
 You can then use lines such as `if (command === "reconnect")` to easily create client commands. Remember to use `sys.stopEvent();` in every command and to end it with a `return;` or you might accidentally trigger more than you intended to.
-
-As a final note, there are two useful functions that are not properly client functions, but rather belong to the network between server and client, and they're used to send chat messages and PMs. They are `client.network().sendChanMessage(channelId, message)` and `client.network().sendPM(playerId, message)`, and you can use them just like client functions.
