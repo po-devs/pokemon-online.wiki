@@ -92,7 +92,7 @@ Returns true if a player with that id exists on the server, false otherwise.
 * `client.name(id)`
 Gets the name of the player on the server with that id. Returns "~Unknown~" if not online.
 * `client.id(name)`
-Returns the id of a player name.
+Gets the id of a player name. Returns -1 if not online.
 * `client.auth(id)`
 Returns the authority level of a player on the server (returns undefined if the player is offline).
 * `client.isIgnored(id)`
