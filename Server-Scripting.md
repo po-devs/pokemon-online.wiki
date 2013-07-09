@@ -5,7 +5,7 @@
 The script will execute in a global environment, and the return value of the initial execution is the ```script``` object.
 
 
-Some non-standard extensions to javascript are present. If you receive an error, you can get a backtrace using <error>.backtracetext. This is assigned when the exception is _thrown_ and it is a string separated with newlines '\n'.
+Some non-standard extensions to JavaScript are present. Since the engine uses an instance of QScriptEngine, Qt's [additions](http://qt-project.org/doc/qt-5.0/qtscript/qtscript-index.html#ecmascript-compatibility) are available. If you receive an error, you can get a backtrace using <error>.backtracetext. This is assigned when the exception is _thrown_ and it is a string separated with newlines '\n'.
 
 ## Script Functions
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
@@ -14,7 +14,7 @@ The script functions are properties of the sys object (with one or two exception
 
 ## Script Events
 
-The script events are called upon the script object. These methods of the script object that are used by the scripengine are called "events". Some events may be stopped with `sys.stopEvent()`.
+The script events are called upon the script object. These methods of the script object that are used by the script engine are called "events". Some events may be stopped with `sys.stopEvent()`.
 
 [List of script events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
 
