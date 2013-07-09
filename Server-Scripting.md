@@ -25,5 +25,5 @@ A [basic tutorial](Server-Scripting-Guide) on making a simple working script tha
 A list of sample script tips, other than the one in the basic tutorial:
 - [Colored Text](Colored-Text)
 - [Creating Constants](Creating-Constants)
-- Handling player commands
-- Command Cooldown
+- [Handling player commands](Handling-player-commands)
+- [Command Cooldown](Command-Cooldown)
