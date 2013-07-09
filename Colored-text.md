@@ -35,9 +35,10 @@ function POMessageType(color, symbol, color_all, symbol_all) {
     } else {
         this.color_all = color;
     }
+
     if (symbol_all) {
         this.symbol_all = symbol_all;
-    } else{
+    } else {
         this.symbol_all = symbol;
     }
 }
