@@ -24,6 +24,6 @@ A [basic tutorial](https://github.com/po-devs/pokemon-online/wiki/Server-Scripti
 ## Script Snippets
 A list of sample script tips, other than the one in the basic tutorial:
 - Colored Text
-- Creating Constants
+- [Creating Constants](https://github.com/po-devs/pokemon-online/wiki/Creating-Constants)
 - Handling player commands
 - Command Cooldown
