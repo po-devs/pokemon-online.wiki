@@ -1,4 +1,4 @@
-[Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Server]()
+[Scripting](Scripts-Home)/[Server]()
 
 # Script Environment
 
@@ -10,16 +10,16 @@ Some non-standard extensions to JavaScript are present. Since the engine uses an
 ## Script Functions
 The script functions are properties of the sys object (with one or two exceptions) and they allow you to interface with the C++ code in a safe way.
 
-[List of script functions](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Functions)
+[List of script functions](Server-Script-Functions)
 
 ## Script Events
 
 The script events are called upon the script object. These methods of the script object that are used by the script engine are called "events". Some events may be stopped with `sys.stopEvent()`.
 
-[List of script events](https://github.com/po-devs/pokemon-online/wiki/Server-Script-Events)
+[List of script events](Server-Script-Events)
 
 ## Scripting Guide
-A [basic tutorial](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting-Guide) on making a simple working script that shows some of the JavaScript concepts at work. 
+A [basic tutorial](Server-Scripting-Guide) on making a simple working script that shows some of the JavaScript concepts at work. 
 
 ## Script Snippets
 A list of sample script tips, other than the one in the basic tutorial:
