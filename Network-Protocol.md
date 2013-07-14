@@ -63,7 +63,7 @@ Team is [version controlled](#version-control).
 ###<a id="pokepersonal"></a>PokePersonal
 PokePersonal is [version controlled](#version-control).
 
-**Format:** &lt;Network flags>&lt;? gen: [generation](#generation) ?>&lt;num:[pokeid](#pokeid)>&lt;level:uint8>&lt;Data flags>&lt;? nick:string ?>&lt;? pokeball: uint16 ?>&lt;# item:uint16 #>&lt;# ability:uint16 #>&lt;# nature:uint8 #>&lt;# gender:uint8 #>&lt;#? happiness:uint8 ?#>&lt; &lt;? pp ups: uint8 ?>&lt;move: uint16>*4 >&lt;EV: uint8*6>&lt;? IV: uint8*6 ?><br/>
+**Format:** &lt;Network flags>&lt;? gen: [generation](#generation) ?>&lt;num:[pokeid](#pokeid)>&lt;level:uint8>&lt;Data flags>&lt;? nick:string ?>&lt;? pokeball: uint16 ?>&lt;# item:uint16 #>&lt;# ability:uint16 #>&lt;# nature:uint8 #>&lt;# gender:uint8 #>&lt;#? happiness:uint8 ?#>&lt; &lt;? pp ups: uint8 ?>&lt;move: uint16>&#42;4 >&lt;EV: uint8&#42;6>&lt;? IV: uint8&#42;6 ?><br/>
 **Network flags:** hasGen, hasNickname, hasPokeball, hasHappiness, hasPPups, hasIVs <br/>
 **Data flags:** isShiny
 
