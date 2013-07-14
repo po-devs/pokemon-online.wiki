@@ -46,6 +46,24 @@ The reason why version number is specified to increase that way is to give serve
 
 If you're a client, version control on datatypes can help you ignore higher version datatypes, while still being able to read same-version data-types which evolved through the use of network flags/appending. This is another reason to limit the version number changes to what's possible: old client will ignore the contents of version controlled datatypes if the version is too high for them, so if there's a way they can still make sense of the data we should avoid increasing the version number.
 
+###Example Packet
+Login command is 1.
+
+Basically when you log in you send a lot of info (team etc.) but what's only needed is the protocol version and your name, which is in a string. Strings are serialized with 4 bytes indicating the number of bytes to follow, and then the string in UTF-8. There is a flag argument needed before the name, but if we set it to 0 it says we log in with the minimal information.
+
+So if you wanted to login with, say, "powersurge2", it would be:
+
+* 4 bytes for the length
+* 1 byte for the login command
+* 2 bytes for the network protocol version. Would be 0 here as the current version of the protocol is zero.
+* 1 byte for the flags argument. Setting it to 0 means no version number or type of client before the name information.
+* 4 bytes for the number of bytes of the string
+* 11 bytes for "powersurge2" in UTF-8 (as those characters are ascii, they translate as only one byte per character)
+
+Seeing as this is a 19 bytes message (you don't count the length), the 4 bytes for the length of the message would be 0, 0, 0 and 19.
+
+The final byte per byte would be: `[0 0 0 19] [1] [0 0] [0] [0 0 0 11] ['p' 'o' 'w' 'e' 'r' 's' 'u' 'r' 'g' 'e' '2']`
+
 ##Data Structures
 
 ###<a id="trainerinfo"></a>TrainerInfo
