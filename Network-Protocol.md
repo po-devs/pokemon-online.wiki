@@ -72,7 +72,7 @@ Note that tags marked with # are definitely not present when they are too recent
 The gen data shouldn't be necessary and the official client won't use them: They are already specified in the team. However, we never know about the future, maybe one day we will need to send a Pokémon individually to the server.
 
 ###<a id="pokeid"></a>pokeid
-<num:uint16><formeNum:uint8>
+&lt;num:uint16>&lt;formeNum:uint8>
 
 For example, Shaymin-S has num = 492 and formeNum = 1, and Pokémon without formes have formeNum = 0.
 
