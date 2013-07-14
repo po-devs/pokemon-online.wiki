@@ -11,8 +11,8 @@ Cancels all timers. Good for dealing with buggy scripts sometimes.
 * `sys.md4(toHash)` returns the md4 hash of the string (not recommended)
 * `sys.md5(toHash)` returns the md5 hash of the string
 * `sys.changeScript(newScript, triggerStartUp)`
-changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true serverStartUp event will be triggered after loading a new script.
-* `sys.os()` Client OS name
+changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true clientStartUp event will be triggered after loading a new script.
+* `sys.os()` Client OS name ('windows', 'mac', 'linux')
 * `sys.eval(script)`
 Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
