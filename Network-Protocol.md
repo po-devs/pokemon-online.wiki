@@ -85,8 +85,8 @@ PlayerInfo is [version controlled](#version-control).
 
 The tiers correspond to the different tiers the player is in.
 
-##<a id="battle"></a>Battle
-**Format:**&lt;Network Flags>&lt;battleId: uint32>&lt;mode: [Battle Mode](#battle-mode)>&lt;player1: uint32>&lt;player2: uint32>&lt;? tier: string><br/>
+###<a id="battle"></a>Battle
+**Format:**&lt;Network Flags>&lt;mode: [Battle Mode](#battle-mode)>&lt;player1: uint32>&lt;player2: uint32>&lt;? tier: string><br/>
 **Network Flags:** hasTier
 
 Note: currently, there are only 2 ids, but if new battle modes are introduced it could change!
