@@ -78,16 +78,7 @@ calls the web url given, and when the reply is received runs the script given in
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 * `client.network()`
-Returns an object with additional functions.
-
-`client.network().sendChanMessage(channel, message)`
-Sends a `message` to all players in `channel`. This function calls the server's chatMessage events, so you could also execute server commands
-
-`client.network().CPUnban(player_name)`
-Unbans `player_name`
-
-`client.network().sendPM(player, message)`
-Sends a PM to `player`. PMs content is `message`
+Returns a [Network](Client-Scripts:-Network-object) object with additional functions, to communicate with the PO server we're connected to.
 
 ### Messages
 * `client.printLine(line)`
