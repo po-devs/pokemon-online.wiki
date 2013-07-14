@@ -17,6 +17,8 @@ changes the script with the content. Can be used with webCall or getFileContent 
 Runs the script given in parameter. Returns the result.
 * `sys.stopEvent()`
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example stops your messages being sent in the beforeSendMessage event or stops another player's from been displayed through the beforeChannelMessage event.
+* `sys.scriptsFolder`
+Returns the absolute path to the client scripts folder (for example /home/your_name/.local/share/Dreambelievers/Pokemon-Online/Scripts/ on linux). `scriptsFolder` is a property of the sys object and NOT a function
 
 ### Helpers
 * `sys.isSafeScripts()`
@@ -75,6 +77,17 @@ calls the web url given with the args as POST arguments, waits for the reply, an
 calls the web url given, and when the reply is received runs the script given in parameter. At that moment the variable "resp" will contain the response of the web server.
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
+* `client.network()`
+Returns an object with additional functions.
+
+`client.network().sendChanMessage(channel, message)`
+Sends a `message` to all players in `channel`. This function calls the server's chatMessage events, so you could also execute server commands
+
+`client.network().CPUnban(player_name)`
+Unbans `player_name`
+
+`client.network().sendPM(player, message)`
+Sends a PM to `player`. PMs content is `message`
 
 ### Messages
 * `client.printLine(line)`
@@ -101,6 +114,23 @@ Returns true if the player you specified is ignored, false otherwise.
 Returns the colour of a player.
 * `client.tiers(id)`
 Returns the tiers that a player is currently in.
+* `client.startPM(tar)`
+Opens PM window
+* `client.seeRanking(tar)`
+Opens the ranking window and selects `tar`
+* `client.seeInfo(tar)`
+Opens the trainer info of `tar`
+
+These functions will only work if your auth is 1 or higher.
+
+* `client.tempBan(tar, duration)`
+Bans a player temporarily. `duration` can be arbitrary high (even if you use it as mod)
+* `client.kick(tar)`
+Kicks someone
+* `client.controlPanel(tar)`
+Opens the mod control panel and selects `tar`
+* `client.ban(tar)`
+Bans a player (player must be online through that the player ID is required). Will not work if you are moderator.
 
 ### Own Client
 These functions will only affect yourself.
@@ -125,3 +155,28 @@ Returns your own player id.
 Returns your own authority level.
 * `client.defaultChannel()`
 Returns the name of your default channel.
+* `client.reconnect()`
+Reconnects
+* `client.openTeamBuilder()`
+Opens teambuilder (it's the same as pressing ctrl + o)
+* `client.newConnection()`
+* `client.goAway(bool)`
+Sets you to "afk" if bool is true
+
+### Battles
+* `client.openBattleFinder()`
+Opens the battle finder window
+* `client.acceptChallenge(challenge_id)`
+Accepts a challenge (can be used in afterChallengeReceived for something like auto-accept challenges script)
+* `client.watchBattleOf(player1_id)`
+Lets you spectate a battle
+
+### Channels
+* `client.join(channel_name)`
+Lets you join a channel
+* `client.channelId(channel_name)`
+Returns the ID of a channel
+* `client.channelName(channel_id)`
+Returns the name of a channel
+* `client.channelNames()`
+Returns an -> object <- (not an array) of existing channels
