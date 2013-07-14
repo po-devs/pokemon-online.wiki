@@ -78,7 +78,7 @@ calls the web url given, and when the reply is received runs the script given in
 * `sys.webCall(url, script, args)`
 calls the web url given with the args as POST arguments, and otherwise behaves the same way as the previous function.
 * `client.network()`
-Returns a [Network](Client-Scripts:-Network-object) object with additional functions, to communicate with the PO server we're connected to.
+Returns a [Network](Client-Scripts%3A-Network-object) object with additional functions, to communicate with the PO server we're connected to.
 
 ### Messages
 * `client.printLine(line)`
