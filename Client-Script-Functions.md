@@ -90,6 +90,10 @@ Prints a message in the specified channel. HTML is optional. Be aware that this 
 * `client.sendText()`
 Sends the text in the current chat window. 
 
+### Tiers
+* `client.getTierList()`
+Returns an array of existing tiers
+
 ### Players
 * `client.playerExist(id)`
 Returns true if a player with that id exists on the server, false otherwise.
@@ -107,10 +111,18 @@ Returns the colour of a player.
 Returns the tiers that a player is currently in.
 * `client.startPM(tar)`
 Opens PM window
+* `client.closePM(tar)`
+Closes PM window
 * `client.seeRanking(tar)`
 Opens the ranking window and selects `tar`
 * `client.seeInfo(tar)`
 Opens the trainer info of `tar`
+* `client.ignore(tar, bool)`
+Will ignore `tar` if `bool` is true. Will unignore `tar` if `bool` is false. There you can also call this function with only 1 argument: `client.ignore(tar)` behaves the same as `client.ignore(tar, true)`.
+* `client.isIgnored(tar)`
+Returns true if `tar` is ignored
+* `client.removeIgnore(tar)`
+Same as `client.ignore(tar, false)`
 
 These functions will only work if your auth is 1 or higher.
 
@@ -122,14 +134,14 @@ Kicks someone
 Opens the mod control panel and selects `tar`
 * `client.ban(tar)`
 Bans a player (player must be online through that the player ID is required). Will not work if you are moderator.
+* `client.requestBan(user_name)`
+Bans someone. Can also ban offline players though that no player ID is required.
+* `client.requestTempBan(user_name, duration)`
+Like `client.requestBan()` but can be limited in time.
 
 ### Own Client
-These functions will only affect yourself.
+These functions will only affect yourself. 
 
-* `client.cancelFindBattle(verbose)` 
-Cancels finding a battle.
-* `client.hasChannel(channelid)`
-Returns true if you are currently in the channel with the specified channelid, false otherwise.
 * `client.ownName()`
 Returns the name you are currently on.
 * `client.battling()`
@@ -138,8 +150,6 @@ Returns true if you are battling, false otherwise.
 Returns true if you are busy (ie unable to accept challenges), false otherwise.
 * `client.away()`
 Returns true if you are on idle, false otherwise.
-* `client.currentChannel()`
-Returns the id of the channel you are currently on.
 * `client.ownId()`
 Returns your own player id.
 * `client.ownAuth()`
@@ -150,17 +160,35 @@ Returns the name of your default channel.
 Reconnects
 * `client.openTeamBuilder()`
 Opens teambuilder (it's the same as pressing ctrl + o)
+* `client.loadTeam()`
+Opens the "Load team" window. It's the same as pressing ctrl + l.
+* `client.openSoundConfig()`
+Opens the sound configuration window
+* `client.changeBattleLogFolder()`
+Opens filebrowser to change the battle log folder.
 * `client.newConnection()`
 * `client.goAway(bool)`
 Sets you to "afk" if bool is true
+* `client.sendRegister()`
+Opens the "register" window. It's the same as clicking "register" on a server.
+* `client.changeName(new_name)`
+Changes your name to `new_name`
 
 ### Battles
 * `client.openBattleFinder()`
 Opens the battle finder window
+* `client.cancelFindBattle(verbose)` 
+Cancels finding a battle.
+* `client.sendChallenge(tar, clauses, mode)`
+Sends a challenge to `tar` with activated `clauses` with fightmode `mode`
 * `client.acceptChallenge(challenge_id)`
 Accepts a challenge (can be used in afterChallengeReceived for something like auto-accept challenges script)
 * `client.watchBattleOf(player1_id)`
 Lets you spectate a battle
+* `client.stopWatching(battle_id)`
+Stops spectating a battle
+* `client.forfeitBattle(battle_id)`
+Forfeits a battle
 
 ### Channels
 * `client.join(channel_name)`
@@ -171,3 +199,11 @@ Returns the ID of a channel
 Returns the name of a channel
 * `client.channelNames()`
 Returns an -> object <- (not an array) of existing channels
+* `client.currentChannel()`
+Returns the id of the channel you are currently on.
+* `client.hasChannel(channelid)`
+Returns true if you are currently in the channel with the specified channelid, false otherwise.
+* `client.autojoinChannels()`
+Returns an array of channels you automatically join. Server dependant
+* `client.myChannels()`
+Returns an array of all channels you are currently in. Server dependant
