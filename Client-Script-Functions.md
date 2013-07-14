@@ -118,7 +118,7 @@ Opens the ranking window and selects `tar`
 * `client.seeInfo(tar)`
 Opens the trainer info of `tar`
 * `client.ignore(tar, bool)`
-Will ignore `tar` if `bool` is true. Will unignore `tar` if `bool` is false. There you can also call this function with only 1 argument: `client.ignore(tar)` behaves the same as `client.ignore(tar, true)`.
+Will ignore `tar` if `bool` is true. Will unignore `tar` if `bool` is false. You can also call this function with only 1 argument: `client.ignore(tar)` behaves the same as `client.ignore(tar, true)`.
 * `client.isIgnored(tar)`
 Returns true if `tar` is ignored
 * `client.removeIgnore(tar)`
