@@ -123,7 +123,7 @@ Opens the trainer info of `tar`
 
 These functions will only work if your auth is 1 or higher.
 
-* `client.tempBan(tar, duration)`
+* `client.tempban(tar, duration)`
 Bans a player temporarily. `duration` can be arbitrary high (even if you use it as mod)
 * `client.kick(tar)`
 Kicks someone
