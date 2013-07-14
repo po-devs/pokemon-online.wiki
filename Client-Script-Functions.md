@@ -173,6 +173,8 @@ Sets you to "afk" if bool is true
 Opens the "register" window. It's the same as clicking "register" on a server.
 * `client.changeName(new_name)`
 Changes your name to `new_name`
+* `client.done()`
+Makes you leave the server and returns the current tab to the main menu (same as pressing 'Exit').
 
 ### Battles
 * `client.openBattleFinder()`
