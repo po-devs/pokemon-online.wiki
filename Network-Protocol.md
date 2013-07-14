@@ -2,9 +2,8 @@ This is the draft for the new Network protocol. For the network protocol of v1 s
 The network protocol is all you really need to know if you want to create your own PO servers/clients.
 PO uses binary through **TCP** to network thing, serializing data following the Qt specification (http://doc.qt.digia.com/qt/datastreamformat.html). The only difference is strings being transferred in UTF-8 rather than UTF-16.
 
-==Packet Format==
-
-===Format Description===
+##Packet Format
+###Format Description
 * 4 bytes for the packet length `l`. First byte is `l/256*256*256`, last byte is `l modulo 256`
 * 1 byte to tell which command it is (like `SendMessage`, `BattleStarted`, ...)
 * `l-1` bytes of data, serialized with Qt's approach
