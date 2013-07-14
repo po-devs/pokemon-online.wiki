@@ -126,7 +126,7 @@ The final byte per byte would be: `[0 0 0 19] [1] [0 0] [0] [0 0 0 11] ['p' 'o' 
 * **Server->Client:** &lt;challenge info:{{anc|ChallengeInfo}}> - The info regarding the challenge (opponent, status, team, ...)
 
 #####EngageBattle
-* **Server->Client:** &lt;battleid: uint32>&lt;Network Flags>&lt;[[{{PAGENAME}}#Battle Mode|battleMode]]: uint8>&lt;player1:uint32>&lt;player2:uint32>&lt;? &lt;details:{{anc|BattleDetails}}> &lt;team: {{anc|TeamBattle}}> &lt;?items: hash(quint16,quint16) ?> ?>
+* **Server->Client:** &lt;Network Flags>&lt;battle: [Battle](#battle)>&lt;? &lt;details:{{anc|BattleDetails}}> &lt;team: {{anc|TeamBattle}}> &lt;?items: hash(quint16,quint16) ?> ?>
   * **Network Flags:** isOwnBattle, hasItems
   * **Note:** The data after the mode could change format if mode isn't Singles/Doubles/Triples/Rotation. If you don't recognize the battleMode, it's advised to ignore the data after it.
 
@@ -255,7 +255,7 @@ favorite servers.
 #####<span style="color:red">Unused</span>
 
 #####BattleList
-* **Server->Client:** &lt;channelid: uint32>&lt;battles: list[{{anc|Battle}}]>
+* **Server->Client:** &lt;channelid: uint32>&lt;battles: list[[Battle](#battle)]>
 
 #####ChannelsList
 * **Server->Client:** &lt;channels: list[uint32, string]>
@@ -272,7 +272,7 @@ favorite servers.
 * **Server->Client:** &lt;channelId: uint32>&lt;playerId: uint32> - Informs client that a player has left a channel.
 
 #####ChannelBattle
-* **Server->Client:** &lt;channelId: uint32>&lt;battle: {{anc|Battle}}> - Sends the people in the channel an already ongoing battle. For example if a player battling joins a channel, the people in the channel with receive the event
+* **Server->Client:** &lt;channelId: uint32>&lt;battle: [Battle](#battle)> - Sends the people in the channel an already ongoing battle. For example if a player battling joins a channel, the people in the channel with receive the event
 
 #####RemoveChannel
 * **Server->Client:** &lt;channelId: uint32> - Informs client that a channel has been removed.
@@ -338,7 +338,7 @@ PlayerInfo is [version controlled](#version-control).
 The tiers correspond to the different tiers the player is in.
 
 ###<a id="battle"></a>Battle
-**Format:**&lt;Network Flags>&lt;mode: [Battle Mode](#battle-mode)>&lt;player1: uint32>&lt;player2: uint32>&lt;? tier: string><br/>
+**Format:** &lt;battleId: uint32>&lt;Network Flags>&lt;mode: [Battle Mode](#battle-mode)>&lt;player1: uint32>&lt;player2: uint32>&lt;? tier: string><br/>
 **Network Flags:** hasTier
 
 Note: currently, there are only 2 ids, but if new battle modes are introduced it could change!
