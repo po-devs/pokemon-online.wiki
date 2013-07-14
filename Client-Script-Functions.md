@@ -30,7 +30,7 @@ Returns an integer value between min (inclusive) and max (exclusive).
 * `sys.time()`
 Returns the number of seconds since 1 Jan 1070. 
 * `sys.validColor(color)`
-determines whether color is a valid hexadecimal string (eg #123456 is valid, #5Y6789 is not)
+determines whether color is a valid hexadecimal string (eg #123456 is valid, #5Y6789 is not) or color name (such as 'green').
 * `sys.hexColor(color)`
 Converts a color (such as 'red') into a hexadecimal color. 
 
