@@ -51,7 +51,7 @@ If you're a client, version control on datatypes can help you ignore higher vers
 ###<a id="trainerinfo"></a>TrainerInfo
 TrainerInfo is [version controlled](#version-control).
 
-**Format:** &lt;Network Flags>&lt;avatar: uint16>&lt;info: string>&lt;?&lt;winning message: string>&lt;losing message: string>&lt;Tie message: string>?>&lt;<br/>
+**Format:** &lt;Network Flags>&lt;avatar: uint16>&lt;info: string>&lt;?&lt;winning message: string>&lt;losing message: string>&lt;Tie message: string>?><br/>
 **Network Flags:** hasBattleMessages
 
 ###<a id="team"></a>Team
