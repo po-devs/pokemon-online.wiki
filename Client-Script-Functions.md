@@ -12,6 +12,9 @@ Cancels all timers. Good for dealing with buggy scripts sometimes.
 * `sys.md5(toHash)` returns the md5 hash of the string
 * `sys.changeScript(newScript, triggerStartUp)`
 changes the script with the content. Can be used with webCall or getFileContent to do cool stuff. If optional triggerStartUp is true clientStartUp event will be triggered after loading a new script.
+This function can also be used in combination with `sys.scriptsFolder` (explained below) to build a reload command for your client scripts: `sys.changeScript(sys.scriptsFolder + 'scripts.js', true);`
+* `sys.changeBattleScript(newScript)`
+changes battlescripts with the content given in `newScript`. Can also used with `sys.scriptsFolder` to build a reload command. The battlescripts filename is 'battlescripts.js'.
 * `sys.os()` Client OS name ('windows', 'mac', 'linux')
 * `sys.eval(script)`
 Runs the script given in parameter. Returns the result.
@@ -19,8 +22,12 @@ Runs the script given in parameter. Returns the result.
 if called before an event occurs, if possible, stop the events from happening. If called in an event that starts by "before", stops the event from happenning. For example stops your messages being sent in the beforeSendMessage event or stops another player's from been displayed through the beforeChannelMessage event.
 * `sys.scriptsFolder`
 Returns the absolute path to the client scripts folder (for example /home/your_name/.local/share/Dreambelievers/Pokemon-Online/Scripts/ on linux). `scriptsFolder` is a property of the sys object and NOT a function
+* `sys.version()`
+Returns the client's version (for example: 2.0.22)
 
 ### Helpers
+* `sys.htmlEscape(string)`
+Escapes HTML
 * `sys.isSafeScripts()`
 Whether the script is using safe scripts.
 * `sys.showingWarnings()`
@@ -90,6 +97,40 @@ Prints a message in the specified channel. HTML is optional. Be aware that this 
 * `client.sendText()`
 Sends the text in the current chat window. 
 
+###  Game Information
+* `sys.item(num)`
+returns the name of the item.
+* `sys.itemNum(name)`
+returns the number of the item.
+* `sys.move(num)`
+returns the name of the move.
+* `sys.moveNum(name)`
+returns the num of the move.
+* `sys.nature(num)`
+returns the corresponding nature.
+* `sys.natureNum(name)`
+returns the number corresponding to that nature.
+* `sys.pokeAbility(poke_id, slot, gen)`
+returns id of an ability that Pokémon can have. slot is either 0, 1, or 2 (which ability to return). gen is optional and last gen is used when omitted. Will return undefined if Pokémon is unknown or slot is out of range.
+* `sys.baseStats(pokeNum)`
+Return an array of base stats for `pokeNum`
+* `sys.pokemon(num)`
+returns the name of the Pokémon.
+* `sys.pokeNum(name)`
+returns the number of the Pokémon.
+* `sys.pokeType1(pokeId, gen)`
+returns Pokémon's primary type id. If optional gen is not specified last supported Generation will be used.
+* `sys.pokeType2(pokeId, gen)`
+returns Pokémon's secondary type id. If optional gen is not specified last supported Generation will be used. Returns 17 (i.e. type() from it would be "???") if there is none.
+* `sys.type(id)`
+returns Pokémon type's display name by id.
+* `sys.typeNum(typeName)`
+returns Pokémon type's id by name.
+* `sys.gender(id)`
+Returns the corresponding gender name for `id`
+* `sys.genderNum(genderName)`
+Returns a gender's id
+
 ### Tiers
 * `client.getTierList()`
 Returns an array of existing tiers
@@ -131,7 +172,7 @@ Bans a player temporarily. `duration` can be arbitrary high (even if you use it 
 * `client.kick(tar)`
 Kicks someone
 * `client.controlPanel(tar)`
-Opens the mod control panel and selects `tar`
+Opens the mod control panel and selects `tar`. Though you can open the control panel with scripts as a normal user, you will not be able to do anything (not even load the banlist or see someones alts)
 * `client.ban(tar)`
 Bans a player (player must be online through that the player ID is required). Will not work if you are moderator.
 * `client.requestBan(user_name)`
@@ -154,8 +195,6 @@ Returns true if you are on idle, false otherwise.
 Returns your own player id.
 * `client.ownAuth()`
 Returns your own authority level.
-* `client.defaultChannel()`
-Returns the name of your default channel.
 * `client.reconnect()`
 Reconnects
 * `client.openTeamBuilder()`
@@ -193,6 +232,8 @@ Stops spectating a battle
 Forfeits a battle
 
 ### Channels
+* `client.defaultChannel()`
+Returns the name of your default channel.
 * `client.join(channel_name)`
 Lets you join a channel
 * `client.channelId(channel_name)`
