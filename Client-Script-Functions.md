@@ -209,3 +209,27 @@ Returns true if you are currently in the channel with the specified channelid, f
 Returns an array of channels you automatically join. Server dependant
 * `client.myChannels()`
 Returns an array of all channels you are currently in. Server dependant
+
+### Qt
+**Note**: These are provided by Qt and version dependent. They may change at any time.
+
+* `client.windowTitle`
+Returns the name of the server, or "" if you've never been connected to one in the tab. Can also be set to change the part before "- Pokemon Online" in the window's title. The player has to change their tab (or create a new one) to see the changes.
+* `client.setWindowTitle(newName)`
+Setter function for `client.windowTitle`. Note that you can also use `client.windowTitle` to set the window title, as it has a getter and a setter. The player has to change their tab (or create a new one) to see the changes.
+* `client.styleSheet`
+Returns a custom stylesheet set by the script. Can control the chat area (mainchat, channel tabs, announcement, control buttons (find battle etc.)). Can be used to set or get. Is an empty string by default.
+* `client.setStyleSheet(newStyleSheet)`
+Setter function for `client.styleSheet`. Note that you can also use `client.styleSheet` to set a custom stylesheet, as it has a getter and a setter.
+* `client.close()`
+Similar to `client.done()`, but is provided by Qt and returns the player to the server list instead. Arguably more useful.
+* `client.visible`
+If the client is visible (see `client.show()` and `client.hide()`). Is both a setter and a getter (`client.visible = false` is the same as `client.hide()`).
+* `client.show()`
+Used to reverse the effects of `client.hide()`
+* `client.hide()`
+Hides the chat, player list, etc. Can be undone by changing tabs or calling client.show() (via a timer or something similar).
+* `client.layoutDirection`
+If the playerlist is to the left (0) or to the right (1). Same as Move player list to right option. Can be used to set or get.
+* `client.isActiveWindow`
+If the client is the active window (if, say, a battle window has focus, the client doesn't). This doesn't mean that the player can't see the chat. Unlike many other Qt properties, this does not have a setter.
