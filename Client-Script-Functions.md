@@ -179,6 +179,10 @@ Bans a player (player must be online through that the player ID is required). Wi
 Bans someone. Can also ban offline players though that no player ID is required.
 * `client.requestTempBan(user_name, duration)`
 Like `client.requestBan()` but can be limited in time.
+* `client.tempban60(tar)`
+Bans someone temporarily, but with a fixed value of 60 minutes (1 hour)
+* `client.tempban1440(tar)`
+Bans someone temporarily, but with a fixed value of 1440 minutes (1 day)
 
 ### Own Client
 These functions will only affect yourself. 
@@ -201,19 +205,65 @@ Reconnects
 Opens teambuilder (it's the same as pressing ctrl + o)
 * `client.loadTeam()`
 Opens the "Load team" window. It's the same as pressing ctrl + l.
-* `client.openSoundConfig()`
-Opens the sound configuration window
-* `client.changeBattleLogFolder()`
-Opens filebrowser to change the battle log folder.
 * `client.newConnection()`
-* `client.goAway(bool)`
-Sets you to "afk" if bool is true
 * `client.sendRegister()`
 Opens the "register" window. It's the same as clicking "register" on a server.
 * `client.changeName(new_name)`
 Changes your name to `new_name`
 * `client.done()`
 Makes you leave the server and returns the current tab to the main menu (same as pressing 'Exit').
+
+### Settings
+* `client.goAway(bool)`
+Sets you to "afk" if bool is true
+* `client.openSoundConfig()`
+Opens the sound configuration window
+* `client.changeBattleLogFolder()`
+Opens filebrowser to change the battle log folder.
+* `client.saveBattleLogs(bool)`
+`bool` is either true or false whether your client logs battles. You have to relog in order to see the option updated in the menu
+* `client.animateHpBar(bool)`
+`bool` is either true or false whether HP bars are animated
+* `client.enableLadder(bool)`
+Will enable ladder if `bool` is true
+* `client.sortPlayerByTiers(bool)`
+Will sort players by their tiers if `bool` is true
+* `client.sortPlayersByAuth(bool)`
+Will sort players by auth if `bool` is true
+* `client.enablePlayerEvents()`
+Will activate all player events when executed
+* `client.disablePlayerEvents()`
+Will disable all player events when executed
+* `client.getEventsForChannel(channel_name)`
+Returns an integer representing the activated player events in that channel. 1 is for idle events, 2 for battle events, 4 for general channel events (login, logout) and 8 for team change events. So if you get 10, battle and team change events are enabled in that channel
+* `client.showIdleEvents(bool)` 
+Returns if you have idle events enabled
+* `client.showBattleEvents(bool)`
+Returns if you have battle events enabled
+* `client.showChannelEvents(bool)`
+Returns if you have general channel events enabled
+* `client.showTeamEvents(bool)`
+Returns if you have team change events enabled
+* `client.ignoringGlobalMessage(channel_name)`
+Returns if you are ignoring global messages in that channel
+* `client.showTimeStamps(bool)`
+Hides timestamps if `bool` is false, shows them if `bool` is true
+* `client.movePlayerList(bool)`
+Moves player list to the right side if `bool` is true, leaves it left otherwise
+* `client.useOldShortcuts(bool)`
+* `client.ignoreServerVersion(bool)`
+* `client.changeExitWarning(bool)`
+Will show exit warning before leaving a server if `bool` is true
+* `client.showExitWarning()`
+Returns if your client show the exit warning before leaving a server
+* `client.toggleIncomingPM(bool)`
+Will reject incoming PMs if `bool` is set to true
+* `client.togglePMTabs(bool)`
+Will show PMs in tabs if `bool` is true
+* `client.togglePMNotifications(bool)`
+Will activate PM notifications if `bool` is true
+* `client.togglePMLogs(bool)`
+Will log PMs if `bool` is true
 
 ### Battles
 * `client.openBattleFinder()`
