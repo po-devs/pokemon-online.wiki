@@ -215,7 +215,7 @@ Makes you leave the server and returns the current tab to the main menu (same as
 
 ### Settings
 * `client.goAway(bool)`
-Sets you to "afk" if bool is true
+Sets you to "afk" if `bool` is true
 * `client.openSoundConfig()`
 Opens the sound configuration window
 * `client.changeBattleLogFolder()`
