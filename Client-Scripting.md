@@ -1,6 +1,6 @@
 [Scripting](https://github.com/po-devs/pokemon-online/wiki/Scripts-Home)/[Client]()
 
-Th eserver can be modified with serverside scripting and that's also possible for clients. It allows you to build your own features, like custom ignore system, friend system and so on.
+The server can be modified with serverside scripting and that's also possible for clients. It allows you to build your own features, like custom ignore system, friend system and so on.
 
 ## Client Script Functions
 Just like server, client has it's own script functions. While the majority of functions are properties of the `client` object, there are some `sys` functions available you may know from server scripting (for example the timer functions).
