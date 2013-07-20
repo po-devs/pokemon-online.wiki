@@ -4,7 +4,7 @@ PO provides no built-in mute function, so you have to write one on your own. It'
 
 ## Saving default mute value
 ```javascript
-function POUser(id) {
+function POUser() {
 	this.muted = false;
 }
 SESSION.registerUserFactory(POUser);
