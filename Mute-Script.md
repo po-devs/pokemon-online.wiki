@@ -1,3 +1,5 @@
+[Scripting](Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/[Mute Script]()
+
 Muting someone is useful to let the user stay on the server and even do battles while not letting him write anything into the server's channels.
 
 PO provides no built-in mute function, so you have to write one on your own. It's not much work though.
