@@ -27,3 +27,4 @@ A list of sample script tips, other than the one in the basic tutorial:
 - [Creating Constants](Creating-Constants)
 - [Handling player commands](Handling-player-commands)
 - [Command Cooldown](Command-Cooldown)
+- [Mute Script](https://github.com/po-devs/pokemon-online/wiki/Mute-Script)
