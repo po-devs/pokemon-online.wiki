@@ -18,8 +18,9 @@ Now that every player session has an indicator if someone is muted, you need to 
 // Place this somewhere in your commands
 if (command == "mute") {
 	if (sys.auth(src) >= 1) { // this allows users to use this command as moderator and higher
-		if (sys.auth(src) > sys.auth(tar)) { // you need this so you can only mute lower auth
-			if (command_data != undefined) {
+		if (command_data != undefined) {
+			var tar = sys.id(command_data);
+			if (sys.auth(src) > sys.auth(tar)) { // you need this so you can only mute lower auth
 				if (!SESSION.users(tar).muted) {
 					SESSION.users(tar).muted = true;
 					sys.sendAll(command_data + " was muted by " + sys.name(src) + "!", chan);
@@ -28,17 +29,17 @@ if (command == "mute") {
 					sys.sendMessage(src, command_data + " is already muted.", chan);
 				} 
 			} else {
-				sys.sendMessage(src, "You need to select a player.", chan);
+				sys.sendMessage(src, "You can only mute lower auth.", chan);
 			}
 		} else {
-			sys.sendMessage(src, "You can only mute lower auth.", chan);
+			sys.sendMessage(src, "You need to select a player.", chan);
 		}
 	} else {
 		sys.sendMessage(src, "You don't have permission to use this command.", chan);
 	}
 }
 ```
-If you use the command handling from [here](https://github.com/po-devs/pokemon-online/wiki/Handling-player-commands#connecting-dots) you will have the variables command and command_data defined, so this won't be a problem. src and chan you should be available if you use those a parameters when the declaring the beforeChatMessage event. tar is just sys.id(command_data). I recommend defining it global for the event as you will most likely have way more commands where you need the entered player's id.
+If you use the command handling from [here](https://github.com/po-devs/pokemon-online/wiki/Handling-player-commands#connecting-dots) you will have the variables command and command_data defined, so this won't be a problem. src and chan you should be available if you use those a parameters when the declaring the beforeChatMessage event.
 
 ## Getting if someone is muted
 Last thing to do is getting if someone is muted. As you only want to block chat messages, you need only one event.
