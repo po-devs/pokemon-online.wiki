@@ -29,3 +29,4 @@ A list of sample script tips, other than the one in the basic tutorial:
 - [Command Cooldown](Command-Cooldown)
 - [Mute Script](https://github.com/po-devs/pokemon-online/wiki/Mute-Script)
 - [Permanent Channels](https://github.com/po-devs/pokemon-online/wiki/Permanent-Channels)
+- [Fun Scripts](https://github.com/po-devs/pokemon-online/wiki/Fun-Scripts)
