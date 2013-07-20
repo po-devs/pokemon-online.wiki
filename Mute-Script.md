@@ -7,6 +7,7 @@ PO provides no built-in mute function, so you have to write one on your own. It'
 function POUser(id) {
 	this.muted = false;
 }
+SESSION.registerUserFactory(POUser);
 ```
 Everyone who joins the server will be unmuted per default. Funny thing: You can also set `this.muted` to true; it will automute new users.
 
