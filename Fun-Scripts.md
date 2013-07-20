@@ -1,3 +1,5 @@
+[Scripting](Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/[Fun Scripts]()
+
 Some servers have fun scripts, just for entertainment. Here are some snippets.
 
 ### Catch a random pokemon
