@@ -1,3 +1,5 @@
+[Scripting](Scripts-Home)/[Server](https://github.com/po-devs/pokemon-online/wiki/Server-Scripting)/[Permanent Channels]()
+
 Per default all channels you create on a server are destroyed once the last player leaves it (with the exception of the main channel). You can, however easily make a channel permanent so it stays there even if it's already empty.
 
 ## Bind the property to all channels
