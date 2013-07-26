@@ -113,7 +113,9 @@ returns the number corresponding to that nature.
 * `sys.pokeAbility(poke_id, slot, gen)`
 returns id of an ability that Pokémon can have. slot is either 0, 1, or 2 (which ability to return). gen is optional and last gen is used when omitted. Will return undefined if Pokémon is unknown or slot is out of range.
 * `sys.baseStats(pokeNum)`
-Return an array of base stats for `pokeNum`
+returns an array of base stats for `pokeNum`
+* `sys.baseStats(pokeNum, stat, gen)`
+returns a specific base stat (0=HP, 1=Atk, ...) for a specific gen.
 * `sys.pokemon(num)`
 returns the name of the Pokémon.
 * `sys.pokeNum(name)`
