@@ -32,6 +32,8 @@ Tell the underlying OS to run the command line. **WARNING: Please know what the 
 * `sys.get_output(command, callback, errback)`
 * `sys.list_processes()`
 * `sys.kill_processes()`
+* `sys.serverVersion()`
+Returns the server's version number (for example 2.1.0)
 
 ###  File I/O
 
@@ -129,7 +131,7 @@ changes the "business" of that player.
 * `sys.changeDbAuth(player_name, new_auth)`
 changes the auth of the player in the DB to the new auth. If a player is online effective auth will not change until s/he logs off or changeAuth() called.
 * `sys.changeInfo(player_id, new_info)`
-temporary changes player's challenge window info to new_info (HTML).
+temporary changes player's challenge window info to `new_info` (HTML).
 * `sys.changeName(player_id, new_name)`
 Temporarily changes player's name to new_name. New player is not created. No uniqueness check is performed. Server window will not be updated. Use at your own risk.
 * `sys.changeRating(name, tier, new_rating)`
@@ -140,8 +142,12 @@ Changes a user's tier.
 Removes the password associated to that name.
 * `sys.hasLegalTeamForTier(player_id, team, tier)`
 returns true or false depending on if the player has a team valid for this tier.
+* `sys.hasTier(player_id, tier)`
+returns true if that player has any team placed in `tier`
 * `sys.id(player_name)`
 returns the id of the player with that name.
+* `sys.info(player_id)`
+returns someone's trainer info (in HTML)
 * `sys.ip(player_id)`
 returns the IP of that player
 * `sys.kick(player_id)`
@@ -445,3 +451,5 @@ Sets the team of `playerId` of the `team` they had at the end of `battleId`. Onl
 * `currentMod()` Current pokemon mod loaded
 * `currentModPath()` Path to folder of the current pokemon mod loaded
 * `dataRepo()` Path to folder where all the server files are stored (typically './', but may be different when installed from a debian package)
+* `print(text)`
+Prints `text` into the server's console window. `print` is not a property of the `sys` object, you just call it like `print("Hello Server");`
