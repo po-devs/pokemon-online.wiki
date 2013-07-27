@@ -451,5 +451,3 @@ Sets the team of `playerId` of the `team` they had at the end of `battleId`. Onl
 * `currentMod()` Current pokemon mod loaded
 * `currentModPath()` Path to folder of the current pokemon mod loaded
 * `dataRepo()` Path to folder where all the server files are stored (typically './', but may be different when installed from a debian package)
-* `print(text)`
-Prints `text` into the server's console window. `print` is not a property of the `sys` object, you just call it like `print("Hello Server");`
