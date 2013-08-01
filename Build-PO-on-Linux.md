@@ -1,7 +1,7 @@
 ## Requirements:
 
 ```
-sudo atp-get install git libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+sudo atp-get install git g++ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
 ```
 
 ## How to get:
