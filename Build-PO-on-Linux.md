@@ -1,12 +1,12 @@
-## How to get:
-```bash
-user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
-```
-
 ## Requirements:
 
 ```
-sudo atp-get install libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+sudo atp-get install git libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+```
+
+## How to get:
+```bash
+user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
 ```
 
 ## Build:
