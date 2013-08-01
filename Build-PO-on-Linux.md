@@ -6,7 +6,7 @@ user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
 ## Requirements:
 
 ```
-libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+sudo atp-get install libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
 ```
 
 ## Build:
