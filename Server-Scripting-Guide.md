@@ -94,7 +94,7 @@ utilities.js
 ({
     formatNth: function (num)
     {
-        return num.toString() + (["th", "st","nd","rd"][++this.counter] || "th");
+        return num.toString() + (["th", "st","nd","rd"][num] || "th");
     }
 });
 ```
