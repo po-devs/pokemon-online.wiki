@@ -28,5 +28,13 @@ cd bin
 ```
 or just
 ```bash
+cp ./scripts/start-* ./bin/
+cd bin
 ./start-server
+```
+
+or with the new version:
+
+```bash
+./Server
 ```
