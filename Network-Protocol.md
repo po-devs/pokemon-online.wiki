@@ -401,10 +401,10 @@ PokeBattle is [version controlled](#version-control).
 **Data Flags:** isShiny<br/>
 Note: in the future, a Poké Ball field may be added.
 
-###<a id="battle-move">BattleMove
+###<a id="battle-move"></a>BattleMove
 &lt;movenum: uint16>&lt;PPs: uint8>&lt;totalPPs: uint8>
 
-###<a id="generation">generation
+###<a id="generation"></a>generation
 &lt;gen: uint8>&lt;subgen: uint8>
 
 * 1-0: Stadium
