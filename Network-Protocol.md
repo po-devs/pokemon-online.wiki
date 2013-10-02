@@ -420,3 +420,15 @@ Note: in the future, a Poké Ball field may be added.
 * 5-0: BW
 * 5-1: BW2
 * 6-0: X/Y
+
+###<a id="reconnect-failure"></a>Reconnect Failure
+In any case, a reconnect failure with wrong identification info or no reconnect data indicates it may be better to stop trying. The only case is the IP subrange, but then you have to change your IP to a closer one.
+
+* No reconnect data - time out: 0
+* Wrong secret number: 1
+* Not enough command history to catch up: 2
+* Wrong IP subrange: 3
+
+###<a id="protocol-version"></a>ProtocolVersion
+**Format:** &lt;version number: uint16>&lt;subversion number: uint16><br/>
+See [version control](#version-control) for more info.
