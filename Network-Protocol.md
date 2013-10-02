@@ -342,3 +342,33 @@ The tiers correspond to the different tiers the player is in.
 **Network Flags:** hasTier
 
 Note: currently, there are only 2 ids, but if new battle modes are introduced it could change!
+
+
+###<a id="challende-info"></a>ChallengeInfo
+**Format:** &lt;description:uint8>&lt;playerId:int32>&lt;clauses:uint32>&lt;mode: [Battle Mode](#battle-mode)>&lt;team: quint8>&lt;? gen: [generation](#generation) ?>&lt;srctier: string>&lt;desttier:string>
+
+Description tells what kind of information is sent:
+* Sent: 0
+* Accepted: 1
+* Canceled: 2
+* Busy: 3
+* Refused: 4
+* Invalid team: 5
+* Invalid gen: 6
+* Invalid tier: 7
+
+Clauses are added up from the following array:
+* Sleep Clause: 1
+* Freeze Clause: 2
+* Disallow specs: 4
+* Item Clause: 8
+* Challenge Cup: 16
+* No timeout: 32
+* Species Clause: 64
+* Wifi Clause: 128
+* Self KO Clause: 256
+
+`Team` tells the server which team you're using.
+`DestTier` is the tier you challenge someone to. If you're challenged, you need to send it back as the tier you were challenged to when you accept/refuse
+`SrcTier` is the tier the challenger challenges from. Only the server needs to send it to the player challenged.
+`Gen` tells the player challenged in which gen he was challenged.
