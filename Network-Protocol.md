@@ -252,7 +252,10 @@ favorite servers.
 * **Server->Client:** &lt;dest: uint32, src: uint32, time uint32> - Notifies players about ban. Should not remove player "dest", "time" is in minutes.
 * **Client->Server:** &lt;dest: string>&lt;time uint32> - Ask server to ban "time" is in minutes.
 
-#####<span style="color:red">Unused</span>
+#####ShowRankings2
+* **Server->Client:** &lt;mode: uint8>&lt;id: uint32>&lt;# &lt;count: uint8>&lt;&lt;tier: string>&lt;rating: uint16>&lt;ranking: uint16>&lt;totalranking: uint16> * count> #>
+* **Client->Server:** &lt;mode: uint8>&lt;#id: uint32#> - Searches ranking
+  * For now only one mode: get all rankings of current teams of a player online
 
 #####BattleList
 * **Server->Client:** &lt;channelid: uint32>&lt;battles: list[[Battle](#battle)]>
