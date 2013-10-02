@@ -372,3 +372,15 @@ Clauses are added up from the following array:
 `DestTier` is the tier you challenge someone to. If you're challenged, you need to send it back as the tier you were challenged to when you accept/refuse
 `SrcTier` is the tier the challenger challenges from. Only the server needs to send it to the player challenged.
 `Gen` tells the player challenged in which gen he was challenged.
+
+###<a id="battle-mode"></a>Battle Mode
+* Singles: 0
+* Doubles: 1
+* Triples: 2
+* Rotation: 3
+
+###<a id="battle-result"></a>Battle Result
+* Forfeit 0
+* Win 1
+* Tie 2
+* Close 3
