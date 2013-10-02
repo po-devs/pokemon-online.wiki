@@ -253,7 +253,7 @@ favorite servers.
 * **Client->Server:** &lt;dest: string>&lt;time uint32> - Ask server to ban "time" is in minutes.
 
 #####ShowRankings2
-* **Server->Client:** &lt;mode: uint8>&lt;id: uint32>&lt;# &lt;count: uint8>&lt;&lt;tier: string>&lt;rating: uint16>&lt;ranking: uint16>&lt;totalranking: uint16> * count> #>
+* **Server->Client:** &lt;mode: uint8>&lt;id: uint32>&lt;# &lt;count: uint8>&lt;&lt;tier: string>&lt;rating: uint16>&lt;ranking: int32>&lt;totalranking: int32> * count> #>
 * **Client->Server:** &lt;mode: uint8>&lt;#id: uint32#> - Searches ranking
   * For now only one mode: get all rankings of current teams of a player online
 
