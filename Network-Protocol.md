@@ -380,7 +380,43 @@ Clauses are added up from the following array:
 * Rotation: 3
 
 ###<a id="battle-result"></a>Battle Result
-* Forfeit 0
-* Win 1
-* Tie 2
-* Close 3
+* Forfeit: 0
+* Win: 1
+* Tie: 2
+* Close: 3
+
+###<a id="battle-configuration"></a>BattleConfiguration
+BattleConfiguration is [version controlled](#version-control).
+**Format:** &lt;Network Flags>&lt;Data Flags>&lt;gen: [generation](#generation)>&lt;mode: [battleMode](#battle-mode)>&lt;clauses:uint32>&lt;?numberOfIds:uint8?>&lt;ids:uint32*hasNumberOfIds?2:numberOfIds><br/>
+**Network Flags**: hasNumberOfIds<br/>
+**Data Flags**: isRated
+
+###<a id="team-battle"></a>
+&lt;pokemons:[PokeBattle](#poke-battle)*6>
+
+###<a id="poke-battle"></a>PokeBattle
+PokeBattle is [version controlled](#version-control).
+
+**Format:** &lt;num:pokeid>&lt;Data Flags>&lt;nick:string>&lt;totalHP:uint16>&lt;HP:uint16>&lt;gender: uint8>&lt;level: uint8>&lt;item: uint16>&lt;ability: uint16>&lt;happiness: uint8>&lt;stats:uint16*5>&lt;moves: BattleMove*4>&lt;evs:uint8*6>&lt;ivs:uint8*6><br/>
+**Data Flags:** isShiny<br/>
+Note: in the future, a Poké Ball field may be added.
+
+###<a id="battle-move">BattleMove
+&lt;movenum: uint16>&lt;PPs: uint8>&lt;totalPPs: uint8>
+
+###<a id="generation">generation
+&lt;gen: uint8>&lt;subgen: uint8>
+
+* 1-0: Stadium
+* 1-1: RBY
+* 1-2: Stadium with tradebacks
+* 2-0: Stadium 2
+* 2-1: GSC
+* 3-0: ADV
+* 3-1: RSE 200
+* 4-0: HGSS
+* 4-1: DP
+* 4-2: DPPt
+* 5-0: BW
+* 5-1: BW2
+* 6-0: X/Y
