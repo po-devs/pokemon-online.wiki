@@ -1,12 +1,8 @@
 ## Requirements:
 
-Qt4:
 ```
 sudo apt-get install git g++ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
 ```
-Qt5:
-Kudos to you if you figure this out.
-
 
 ## How to get:
 ```bash
