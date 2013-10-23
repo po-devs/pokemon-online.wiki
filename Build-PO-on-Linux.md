@@ -1,7 +1,12 @@
 ## Requirements:
 
+With Qt4:
 ```
 sudo apt-get install git g++ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+```
+With Qt5: (Ubuntu 13.04+)
+```
+sudo apt-get install git g++ libpulse-dev libzip-dev qt5-default qtbase5-dev qtmultimedia5-devqt quick1-5-dev qtscript5-dev qtdeclarative5-dev
 ```
 
 ## How to get:
