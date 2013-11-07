@@ -11,8 +11,10 @@ sudo apt-get install git g++ libpulse-dev libzip-dev qt5-default qtbase5-dev qtm
 
 ## How to get:
 ```bash
-user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git
+user@hostname ~ $ git clone git://github.com/po-devs/pokemon-online.git --depth 1
 ```
+
+Remove the `--depth 1` if you plan to use it as a real git repository.
 
 ## Build:
 
