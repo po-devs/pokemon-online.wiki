@@ -20,7 +20,7 @@ Remove the `--depth 1` if you plan to use it as a real git repository.
 
 ```bash
 qmake "CONFIG += po_server po_client"
-make -k -j4
+make -j4
 ```
 
 Note about the `CONFIG` setting: `po_all` to build *everything*, nothing to just build the client, `po_serverplugins` to build server & plugins, `po_clientplugins` to build client & plugins. The above setting builds server & client. Check [PokemonOnline.pro](https://github.com/po-devs/pokemon-online/blob/master/PokemonOnline.pro) to see all the settings.
