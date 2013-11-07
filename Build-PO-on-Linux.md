@@ -2,7 +2,7 @@
 
 With Qt4:
 ```
-sudo apt-get install git g++ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev qrencode-dev
+sudo apt-get install git g++ libzip-dev qt4-dev-tools qt4-qmake libqt4-declarative-shaders libphonon-dev
 ```
 With Qt5: (Ubuntu 13.04+)
 ```
