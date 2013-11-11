@@ -18,7 +18,9 @@ return ({
 })();
 ```
 
-Because closures can be difficult to debug you may want to avoid them
+Because closures can be difficult to debug you may want to avoid them.
+
+The returned object is always accessible through the global `script`.
 
 To add a simple event, such as when a user logs in, to greet them:
 
