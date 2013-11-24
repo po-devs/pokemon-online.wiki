@@ -34,11 +34,11 @@ if (command == "catch") {
 ### Attack someone with a random attack
 ```javascript
 if (command == "attack") {
-	if (command_data != undefined) {
+	if (commandData != undefined) {
 		var pokemon = sys.pokemon(sys.rand(0, 650));
 		var move = sys.move(sys.rand(0, 559));
 		if (sys.loggedIn(tar)) {
-			sys.sendAll(sys.name(src) + "'s " + pokemon + " uses " + move + " and " + command_data + " loses " + sys.rand(0, 710) + " HP!", chan);
+			sys.sendAll(sys.name(src) + "'s " + pokemon + " uses " + move + " and " + commandData + " loses " + sys.rand(0, 710) + " HP!", chan);
 		} else {
 			sys.sendAll(sys.name(src) + "'s " + pokemon + " uses " + move + " but there is no target...", chan);			
 		}
