@@ -1,4 +1,3 @@
-
 This new release is a major release for **server owners**. We had problems with crashes -- between other things --, and so we did an overhaul of the way things were done.
 
 There are two major changes:
@@ -19,7 +18,7 @@ This makes things go a ton faster. SQL is really not good for fast read / writes
 
 And now database is easily human readable/editable.
 
-But there's a catch. **Before updating the server, make sure to export your database in SQL Config.** Then create a folder "serverdb" and move the exported files there.
+But there's a catch. <font color='red'>**Before updating the server, make sure to export your database in SQL Config.**</font> Then create a folder "serverdb" and move the exported files there.
 
 Otherwise, you won't have your database transferred over!
 
