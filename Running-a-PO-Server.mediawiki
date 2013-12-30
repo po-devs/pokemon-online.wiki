@@ -62,7 +62,7 @@ More complex bans (such as the combination of Drizzle and Swift Swim) cannot be 
 == Scripts ==
 The server supports scripts written in QtScript (similar to JavaScript).
 
-A basic guide to [Server-Scripting scripting].
+A basic guide to [[Server-Scripting]].
 
 For technical issues with scripts, you can also post on the [http://pokemon-online.eu/forums/forumdisplay.php?13-Scripts scripts forum] for help.
 
