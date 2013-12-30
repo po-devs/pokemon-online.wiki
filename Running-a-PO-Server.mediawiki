@@ -16,7 +16,6 @@ If other players can't connect to your server then you may need to [http://en.wi
 Make sure to test the both you and another user can connect to the server. If they can, move on to the next step. If not, you can ask at [http://pokemon-online.eu/forums/forumdisplay.php?16-Help PO's help forum] to get further '''technical''' assistance.
 
 == Basic Settings ==
-[[File:ServerConfig.png|300px|thumb|right|The Server Configuration Window]]
 The server configuration window, accessed through Options --> Config, allows you to change various server settings.
 
 *'''Public/Private''': Allows you to control whether the server is public (shown on the registry) or private (hidden on the registry). Normally, set this to Public unless you are performing server maintenance.
@@ -29,10 +28,9 @@ The server configuration window, accessed through Options --> Config, allows you
 *'''Expiry Time''': Sets the time that inactive accounts will be deleted after (in days).
 *'''Safe Scripts''': Checking this option prevents the script from changing auth to or from 3 or more. It also blocks the function sys.system() (see Script section below). Use this if you haven't created the scripts yourself and got them from another source, although it's recommended that you should only ever get scripts from trustworthy sources such as the [https://github.com/po-devs/po-server-goodies Pokemon Online Scripts].
 *'''Tray Options''': Checking "Minimize to Tray" will allow the server window to move to the system tray when minimized, saving window space. Checking "Show Tray Popup" will give a notification when this happens.
-*'''Password Options''': Checking "Require Password" means that a server password is required to enter. You can set the password in the menu. Not recommended except for testing purposes or private groups. <font color=red>(1.0.50+ feature.)</font>
+*'''Password Options''': Checking "Require Password" means that a server password is required to enter. You can set the password in the menu. Not recommended except for testing purposes or private groups.
 
 == Managing Players, Ladders and Tiers ==
-[[File:UserManagement.png|300px|thumb|right|The User Database]]
 Access this window by using Options --> Players.
 
 The list shows all players who have logged on to the server at some point in time. It shows their user name, IP, last login details, authority and registration/banning details.
@@ -40,20 +38,15 @@ The list shows all players who have logged on to the server at some point in tim
 *'''Authority Tab''': Allows you to change a user's authority. Can be changed to 0 (user), 1 (mod), 2 (admin) or 3 (owner). A user's authority can also be set above 3 or below 0 by scripts, but you will need to be careful using this.
 *'''Ban/Unban''': Bans/unbans a user and their respective IP.
 *'''Clear Password''': Clears the password with the selected name.
-[[File:LadderOptions.png|300px|thumb|right|Ladder Options]]
-=== Ladder ===
 
+=== Ladder ===
 Various ladder options can be changed here, through Options --> Ladder
 
 In this menu you can set various settings that will affect ''rating decay'' (a user's rating will get closer to 1000 the longer they don't play). The original rating is stored in the database, so when a user starts playing again, some of the rating decay is removed.
 
 *'''Process Ratings on Server Startup''': Adjusts all ratings on server startup (recommended). Disable it if it takes a lot of time for the server to start (rating processes can by called by scripts later if needed).
 
-
-
 === Tiers ===
-[[File:TiersWindow.png|300px|thumb|right|The Tier Database]]
-
 The tiers menu is accessed through Options --> Tiers. It allows you to create basic banlists and tier rules for your server.
 
 *'''Add New''': Adds a new tier or category. A category is like a folder which stores tiers in a submenu.
@@ -66,16 +59,10 @@ The tiers menu is accessed through Options --> Tiers. It allows you to create ba
 
 More complex bans (such as the combination of Drizzle and Swift Swim) cannot be made directly through the tiers menu, but can be applied through scripts.
 
-
-
-
-
-
-
 == Scripts ==
 The server supports scripts written in QtScript (similar to JavaScript).
 
-A basic guide to [[scripting]].
+A basic guide to [Server-Scripting scripting].
 
 For technical issues with scripts, you can also post on the [http://pokemon-online.eu/forums/forumdisplay.php?13-Scripts scripts forum] for help.
 
