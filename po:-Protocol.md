@@ -7,6 +7,7 @@ To be used, the developer must send an HTML message using server-side `sys.sendH
 # Methods
 ### join
 `po:join/channel`
+
 Parameter: **channel name**
 
 This method makes the player join the supplied channel. Additionally, the client will focus on the channel if the player is already in it.
