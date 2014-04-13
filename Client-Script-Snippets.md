@@ -29,3 +29,14 @@ String.prototype.getMessage = function()
 This can be used to get the actual message from the `channelMessage` event.
 
 Example(s): `var msg = message.getMessage();`
+
+### GetUser function
+```
+String.prototype.getUser = function()
+{
+	return this.split(':')[0]; // users can't have colons in names
+};
+```
+Gets the username from the `channelMessage` event.
+
+Example(s): `var user = message.getUser();`
