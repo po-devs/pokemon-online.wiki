@@ -13,6 +13,7 @@ function say(message, channel)
 }
 ```
 Use this function to programmatically send messages. Be cautious in doing this, however, since you can go overactive! Not passing a `channel` parameter will send the message to whatever channel's currently open.
+
 Example(s): `say("Wow!", channel);` `say("Amazing!");`
 
 ### GetMessage function
@@ -26,4 +27,5 @@ String.prototype.getMessage = function()
 };
 ```
 This can be used to get the actual message from the `channelMessage` event.
+
 Example(s): `var msg = message.getMessage();`
