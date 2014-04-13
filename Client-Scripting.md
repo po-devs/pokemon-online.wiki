@@ -16,3 +16,6 @@ The script events in client scripts are properties of the `script` object. Stopp
 
 ## Client Scripting Guide
 * [A brief introduction to Client Scripting](Client-Script-Introduction)
+
+## Client Script Snippets
+* [Useful snippets to be used in client scripts](Client-Script-Snippets)
