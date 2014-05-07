@@ -9,7 +9,7 @@ function say(message, channel)
 		channel = client.currentChannel(); 
 	} 
   
-	network.sendChanMessage(channel, message); 
+	client.network().sendChanMessage(channel, message); 
 }
 ```
 Use this function to programmatically send messages. Be cautious in doing this, however, since you can go overactive! Not passing a `channel` parameter will send the message to whatever channel's currently open.
