@@ -1,7 +1,7 @@
 Guide to running a v2 Pokémon Online Server.
 
 == Installation ==
-First download the [http://www.pokemon-online.eu/downloads.html Pokemon Online program] which in recent updates now contains all server needs in the download of the program.
+First download the [http://pokemon-online.eu/pages/download/ Pokemon Online program] which in recent updates now contains all server needs in the download of the program.
 
 === Getting Started ===
 Look for the file called "server.exe" and open it. Make sure to allow connections through your firewall for the program so that users can connect to your server.
