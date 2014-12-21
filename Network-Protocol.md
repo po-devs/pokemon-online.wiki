@@ -23,7 +23,7 @@ The message the client would send would look like:
 >&lt;Login Command>&lt;Protocol Version Info>&lt;format flags: 0x00 if no channel is specified, 0x01 if a channel is specified>&lt;player name>&lt;? If channel flag, channel name to join, else nothing?>&lt;other info....>> 
 
 ###<a id="version-control"></a>Version Control
-The current version number of the protocol as of now is **3**, and the subversion is **1**.
+The current version number of the protocol as of now is **3**, and the subversion is **2**.
 
 The protocol version number is supposed to increase if and if only either:
 * A backward-incompatibility with the previous version of the protocol is created, that can't be solved with simply adding Network Flags and appending data to packets.
@@ -72,8 +72,8 @@ The final byte per byte would be: `[0 0 0 19] [1] [0 0] [0] [0 0 0 11] ['p' 'o' 
 * **Note:** ZipCommand should only be used when the other party supports it.
 
 #####Login
-* **Client->Server:** &lt;Protocol version: {{anc|ProtocolVersion}}>&lt;Network Flags>&lt;? Type of client: string ?>&lt;? Version number of client: uint16 ?>&lt;trainer name: string>&lt;Data flags>&lt;? reconnectBits: byte ?>&lt;? Channel to join: string?>&lt;? Additional channels: QStringList ?>&lt;? Trainer Color: color ?>&lt;? Trainer info: {{anc|TrainerInfo}} ?>&lt;? &lt;numberOfTeams: uint8>&lt;team: Team*numberOfTeams> ?>&lt;? Event specification: flags ?>&lt;? pluginList: list[string] ?>&lt;? cookie: string ?>
-  * **Network Flags:** hasClientType, hasVersionNumber, hasReconnect, hasDefaultChannel, hasAdditionalChannels, hasColor, hasTrainerInfo, hasNewTeam, hasEventSpecification, hasPluginList, hasCookie.
+* **Client->Server:** &lt;Protocol version: {{anc|ProtocolVersion}}>&lt;Network Flags>&lt;? Type of client: string ?>&lt;? Version number of client: uint16 ?>&lt;trainer name: string>&lt;Data flags>&lt;? reconnectBits: byte ?>&lt;? Channel to join: string?>&lt;? Additional channels: QStringList ?>&lt;? Trainer Color: color ?>&lt;? Trainer info: {{anc|TrainerInfo}} ?>&lt;? &lt;numberOfTeams: uint8>&lt;team: Team*numberOfTeams> ?>&lt;? Event specification: flags ?>&lt;? pluginList: list[string] ?>&lt;? cookie: string ?>&lt;? isUnique: bool ?>&lt;? id: string ?>
+  * **Network Flags:** hasClientType, hasVersionNumber, hasReconnect, hasDefaultChannel, hasAdditionalChannels, hasColor, hasTrainerInfo, hasNewTeam, hasEventSpecification, hasPluginList, hasCookie, hasUniqueId.
   * **Data Flags:** supportsZipCompression, isLadderEnabled, wantsIdsWithMessages, isIdle
   * **Event Flags:** idle events, battle events, player update events, team change events. Player update events would not include the first time a player is seen, and name changes are always team change events.
   * **Reconnect:** If the network flag is off, client will never be reconnected. Otherwise, client can be reconnected with any IP with the first reconnectBits bits that are in common. For example, if reconnectBits is 0, the player will be able to reconnect with any IP. If reconnectBits is 8 then the player will be able to reconnect form an IP with the first 8 bits in common (the first component of an ip v4 address), if it's 255 he will be able to reconnect with only the same IP. The higher the value is, the more secure it is.
