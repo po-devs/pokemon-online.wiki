@@ -1,4 +1,4 @@
-- [Build PO on Windows](http://pokemon-online.eu/forums/showthread.php?24233-Running-from-the-Source-on-Windows)
+- [Build PO on Windows](http://pokemon-online.eu/threads/how-to-run-from-the-source-develop.31020/)
 - [Build PO on a Mac](https://github.com/po-devs/pokemon-online/wiki/Build-from-source-on-Mac)
 - [Build PO on Linux](https://github.com/po-devs/pokemon-online/wiki/Build-PO-on-Linux)
 - [Build PO on Raspberry PI](https://github.com/po-devs/pokemon-online/wiki/Build-PO-on-Raspbian-%28Raspberry-Pi%29)
