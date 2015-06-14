@@ -296,12 +296,13 @@ Returns the name of a channel
 Returns an -> object <- (not an array) of existing channels
 * `client.currentChannel()`
 Returns the id of the channel you are currently on.
-* `client.hasChannel(channelid)`
-Returns true if you are currently in the channel with the specified channelid, false otherwise.
+* `client.hasChannel(channel_id)`
+Returns true if you are currently in the channel with the specified channel_id, false otherwise.
 * `client.autojoinChannels()`
 Returns an array of channels you automatically join. Server dependant
 * `client.myChannels()`
 Returns an array of all channels you are currently in. Server dependant
+* `client.channel(channel_id).players()` Returns an array of each player id in the specified channel. To get their names, you would need to loop the array after with client.name(player_id) for each one. Also, you would need to be in the channel or it will return an error.
 
 ### Qt
 **Note**: These are provided by Qt and version dependent. They may change at any time.
