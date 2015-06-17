@@ -29,17 +29,17 @@ Returns the client's version (for example: 2.0.22)
 * `sys.htmlEscape(string)`
 Escapes HTML
 * `sys.isSafeScripts()`
-Whether the script is using safe scripts.
+Returns a boolean whether safe scripts is enabled or not.
 * `sys.showingWarnings()`
-Whether the script is showing warnings.
+Returns a boolean whether show script warnings is enabled or not.
 * `sys.rand(min, max)`
 Returns an integer value between min (inclusive) and max (exclusive).
 * `sys.time()`
 Returns the number of seconds since 1 Jan 1070. 
 * `sys.validColor(color)`
-determines whether color is a valid hexadecimal string (eg #123456 is valid, #5Y6789 is not) or color name (such as 'green').
+Returns a boolean if the input is a valid color name or hex color. (e.g. #FF0000 is valid, #5Y6789 is not.)
 * `sys.hexColor(color)`
-Converts a color (such as 'red') into a hexadecimal color. 
+Converts a color (such as "red") into a hexadecimal color. 
 
 ###  File I/O
 * `sys.writeToFile(filename, content)`
