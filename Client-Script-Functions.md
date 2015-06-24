@@ -39,7 +39,9 @@ Returns the number of seconds since 1 Jan 1070.
 * `sys.validColor(color)`
 Returns a boolean if the input is a valid color name or hex color. (e.g. #FF0000 is valid, #5Y6789 is not.)
 * `sys.hexColor(color)`
-Converts a color (such as "red") into a hexadecimal color. 
+Converts a color (such as "red") into a hexadecimal color.
+* `client.channel(channelId).addChannelLinks(string)`
+Returns an inputted string with click-able hash tag channel links that are to be used with client.printHtml(html) or client.printChannelMessage(message, channelId, html) with html true. Handy if you're re-formatting messages to html that lose the click ability due to it.
 
 ###  File I/O
 * `sys.writeToFile(filename, content)`
