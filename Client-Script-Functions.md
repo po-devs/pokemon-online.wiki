@@ -140,53 +140,55 @@ Returns a gender's id
 Returns an array of existing tiers
 
 ### Players
-* `client.playerExist(id)`
+* `client.playerExist(playerId)`
 Returns true if a player with that id exists on the server, false otherwise.
-* `client.name(id)`
-Gets the name of the player on the server with that id. Returns "~Unknown~" if not online.
-* `client.id(name)`
+* `client.name(playerId)`
+Gets the name of the player on the server with that playerId. Returns "~Unknown~" if not online.
+* `client.id(playerName)`
 Gets the id of a player name. Returns -1 if not online.
-* `client.auth(id)`
+* `client.auth(playerId)`
 Returns the authority level of a player on the server (returns undefined if the player is offline).
-* `client.isIgnored(id)`
-Returns true if the player you specified is ignored, false otherwise.
-* `client.color(id)`
+* `client.color(playerId)`
 Returns the colour of a player.
-* `client.tiers(id)`
-Returns the tiers that a player is currently in.
-* `client.startPM(tar)`
-Opens PM window
-* `client.closePM(tar)`
-Closes PM window
-* `client.seeRanking(tar)`
-Opens the ranking window and selects `tar`
-* `client.seeInfo(tar)`
-Opens the trainer info of `tar`
-* `client.ignore(tar, bool)`
-Will ignore `tar` if `bool` is true. Will unignore `tar` if `bool` is false. You can also call this function with only 1 argument: `client.ignore(tar)` behaves the same as `client.ignore(tar, true)`.
-* `client.isIgnored(tar)`
-Returns true if `tar` is ignored
-* `client.removeIgnore(tar)`
-Same as `client.ignore(tar, false)`
+* `client.tier(playerId)`
+Returns only the first tier that a player is currently in as a string.
+* `client.tiers(playerId)`
+Returns the tiers that a player is currently in as an array.
+* `client.startPM(playerId)`
+Opens PM window.
+* `client.closePM(playerId)`
+Closes PM window.
+* `client.seeRanking(playerId)`
+Opens the ranking window and selects `playerId`.
+* `client.seeInfo(playerId)`
+Opens the trainer info of `playerId`.
+* `client.ignore(playerId, bool)`
+Will ignore `playerId` if `bool` is true. Will unignore `playerId` if `bool` is false. You can also call this function with only 1 argument: `client.ignore(playerId)` behaves the same as `client.ignore(playerId, true)`.
+* `client.isIgnored(playerId)`
+Returns true if `playerId` is ignored.
+* `client.removeIgnore(playerId)`
+Same as `client.ignore(playerId, false)`.
+* `client.isIgnored(playerId)`
+Returns true if the player you specified is ignored, false otherwise.
 
 These functions will only work if your auth is 1 or higher.
 
-* `client.tempban(tar, duration)`
-Bans a player temporarily. `duration` can be arbitrary high (even if you use it as mod)
-* `client.kick(tar)`
-Kicks someone
-* `client.controlPanel(tar)`
-Opens the mod control panel and selects `tar`. Though you can open the control panel with scripts as a normal user, you will not be able to do anything (not even load the banlist or see someones alts)
-* `client.ban(tar)`
+* `client.tempban(playerId, duration)`
+Bans a player temporarily. `duration` can be arbitrary high (even if you use it as mod).
+* `client.kick(playerId)`
+Kicks someone.
+* `client.controlPanel(playerId)`
+Opens the mod control panel and selects `playerId`. Though you can open the control panel with scripts as a normal user, you will not be able to do anything (not even load the banlist or see someones alts).
+* `client.ban(playerId)`
 Bans a player (player must be online through that the player ID is required). Will not work if you are moderator.
-* `client.requestBan(user_name)`
+* `client.requestBan(playerName)`
 Bans someone. Can also ban offline players though that no player ID is required.
-* `client.requestTempBan(user_name, duration)`
+* `client.requestTempBan(playerName, duration)`
 Like `client.requestBan()` but can be limited in time.
-* `client.tempban60(tar)`
-Bans someone temporarily, but with a fixed value of 60 minutes (1 hour)
-* `client.tempban1440(tar)`
-Bans someone temporarily, but with a fixed value of 1440 minutes (1 day)
+* `client.tempban60(playerId)`
+Bans someone temporarily, but with a fixed value of 60 minutes (1 hour).
+* `client.tempban1440(playerId)`
+Bans someone temporarily, but with a fixed value of 1440 minutes (1 day).
 
 ### Own Client
 These functions will only affect yourself. 
