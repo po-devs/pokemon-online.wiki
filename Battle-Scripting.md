@@ -2,7 +2,7 @@
 
 The `battle` object can only be used during a battle. The use of `client` and `sys` are available during battle.
 
-## Battle Script Functions
+## Battle Script Events
 * [List of Battle Events](https://github.com/po-devs/pokemon-online/wiki/Battle-Script-Events)
 
 ## Battle Script Functions
