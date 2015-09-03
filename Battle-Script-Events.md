@@ -4,7 +4,7 @@ I've made a start on the Battle Events. I add more when the use for them occur.
 ___
 ### Battle Events
 * `onBattleEnd(result, winner)`
-Triggers at the end of the battle when someone wins, loses, forfeits or runs out of time. `result` provides an int of 0 if someone forfeits and 1 if either they win, lose or run out of time. `winner` is an int of 0 or 1 with 0 being the the user who requested the challenge while 1 is the opponent. Use `battle.me` to check.
+Triggers at the end of the battle when someone wins, loses, forfeits or runs out of time. `result` provides an int of 0 if someone forfeits. 1 if either they win, lose or run out of time. 2 if it's a tie. `winner` is an int of 0 or 1 with 0 being the the user who requested the challenge while 1 is the opponent. Use `battle.me` to check.
 * `onBeginTurn(turn)`
 Triggers on every turn. `turn` provides an int of the current turn count.
 * `onPlayerMessage(spot, message)`
@@ -15,7 +15,7 @@ Triggers when the notification is shown at the start of battle. `tier` is a stri
 ### Event Perimeter Index and Explanations
 This index explains all the perimeters you'll find in these events.
 * `result`
-This provides an int of 0 if someone forfeits and 1 if either they win, lose or run out of time. Only `onBattleEnd(result, winner)` can obtain this perimeter.
+This provides an int of 0 if someone forfeits. 1 if either they win, lose or run out of time. 2 if it's a tie. Only `onBattleEnd(result, winner)` can obtain this perimeter.
 * `spot`
 This provides an int of 1 of 3 from the player's pokemon team position when the event is called. 0, 2, 4 is the user's 3 sides. 1, 3, 5 is the opponent's 3 sides. `battle.me` for 0 and `battle.opp` for 1 can be used for checking this but won't detect double or triple modes.
 * `tier`
