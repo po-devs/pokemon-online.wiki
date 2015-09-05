@@ -15,6 +15,13 @@ Cancels the current move unless the opponent has already chosen a move.
 * `battle.forfeit()`
 Forfeits against your opponent and closes the battle window. Works even if a move was clicked and waiting for opponent.
 
+### Battle Messages
+Stuff related to printing and sending messages in battle.
+* `battle.battleMessage(battle.id, message)`
+Use this to make the script send a message during the battle. `battle.id` is the unique id of the battle. But even if you use an id of another battle you're in, it won't communicate with another battle window making it useless. `message` is the message you want to send. Personally it's easier to break it down into a smaller function removing unnecessary length.
+* `print(message)`
+Prints messages in the battle window that only you can see. Handy for debugging purposes.
+
 ### Battle Music & Sound
 This section focuses on controlling the music and sounds of the battle.
 * `battle.musicPlayStop()`
