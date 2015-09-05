@@ -7,6 +7,12 @@ ___
 Triggers at the end of the battle when someone wins, loses, forfeits or runs out of time. `result` provides an int of 0 if someone forfeits. 1 if either they win, lose or run out of time. 2 if it's a tie. `winner` is an int of 0 or 1 with 0 being the the user who requested the challenge while 1 is the opponent. Use `battle.me` to check.
 * `onBeginTurn(turn)`
 Triggers on every turn. `turn` provides an int of the current turn count.
+* `onCriticalHit(spot)`
+Triggers when a Pokémon deals a critical hit, including from multi hit moves. `spot` is the Pokémon that dealt the critical hit, not the Pokémon getting hit from it.
+* `onFlinch(spot)`
+Triggers when a Pokémon flinches. `spot` is the Pokémon that flinched and was unable to move due to their opponent, not the Pokémon that dealt the attack that caused it.
+* `onMiss(spot)`
+Triggers when a Pokémon misses their attack. `spot` is the Pokémon that missed, not the one who evaded. Type immunity does not count. (Exmaple: Normal type move can't hit Ghost types.) Evading with Dig, Fly, Phantom Force and Shadow Force does count. Status moves that are blocked with Safe Guard does not count. Hitting a Pokémon with Wonder Guard does not count.
 * `onPlayerMessage(spot, message)`
 Triggers when a battler sends a message. This doesn't include spectator messages.
 * `onTierNotification(tier)`
