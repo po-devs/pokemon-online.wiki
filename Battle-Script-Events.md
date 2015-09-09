@@ -29,7 +29,7 @@ This provides an int of 0 if someone forfeits. 1 if either they win, lose or run
 * `spot`
 This provides an int of 1 of 3 from the player's pokemon team position when the event is called. 0, 2, 4 is the user's 3 sides. 1, 3, 5 is the opponent's 3 sides. `battle.me` for 0 and `battle.opp` for 1 can be used for checking this but won't detect double or triple modes.
 * `status`
-This provides an int of the status event being triggered. 1 Paralysed, 2 Sleep, 3 Frozen, 4 Burn, 5 Normal/Badly Poisoned, 6 Confused
+This provides an int of the status event being triggered. The values are: 1 Paralysed, 2 Sleep, 3 Frozen, 4 Burn, 5 Normal/Badly Poisoned, 6 Confused. From my tests, there is no detection for: Infatuation, Perish Song.
 * `tier`
 This provides a string of the tier name being played. Only `onTierNotification(tier)` can obtain this perimeter.
 * `turn`
