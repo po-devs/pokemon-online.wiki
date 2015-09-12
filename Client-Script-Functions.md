@@ -68,6 +68,8 @@ Returns the keys stored in the in the registry.
 Puts all the files (not any directories though...) from directory ```dir``` into a zipfile named ```file```.
 * `sys.extractZip(file, dir)`
 Extracts zip file ```file```. ```dir``` is an optional parameter to extract into a specific directory.
+* `sys.dirsForDirectory(dir)`
+Returns an array of folder names in the path of `dir`. Having "" for path returns an array of folder names for app directory.
 * `sys.makeDir(name)`
 Makes a directory with name ```name```
 * `sys.removeDir(name)`
