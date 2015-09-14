@@ -70,10 +70,10 @@ Puts all the files (not any directories though...) from directory ```dir``` into
 Extracts zip file ```file```. ```dir``` is an optional parameter to extract into a specific directory.
 * `sys.dirsForDirectory(dir)`
 Returns an array of folder names in the path of `dir`. Having "" for path returns an array of folder names for app directory.
-* `sys.makeDir(name)`
-Makes a directory with name ```name```
-* `sys.removeDir(name)`
-Deletes empty directory ```name```
+* `sys.makeDir(folderName)`
+Makes a directory with `folderName` being the name. It only allows you to create a directory inside the app's location folder or deeper. Example sys.makeDir("a/b/c") will make folder a first, b in a and c in b same time.
+* `sys.removeDir(folderName)`
+Deletes empty directory `folderName`. If the directory contains a file, it won't work. Only works in the app's directory or deeper. Note it will remove all folders deep in one folder regardless of input.
 * `sys.getCurrentDir()`
 Returns the absolute path for the directory the client is saved in
 * `sys.filesForDirectory(dir)`
