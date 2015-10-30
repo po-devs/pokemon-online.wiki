@@ -117,7 +117,7 @@ returns player's avatar id. Will return null if player is not logged it.
 * `sys.auth(player_id)`
 returns the authority level of that player.
 * `sys.away(player_id)`
-is player away? Will return undefined if player is not logged in.
+returns a bool if the player is idle or not. It returns undefined if the player isn't logged on.
 * `sys.ban(player_name)`
 bans someone in DB. Use kick() manually if needed.
 * `sys.battling(player_id)`
@@ -126,8 +126,8 @@ returns true or false depending on if the player is battling.
 will set player's avatar to avatarId.
 * `sys.changeAuth(player_id, new_auth)`
 changes the auth of the player to the new auth. Player must be online.
-* `sys.changeAway(player_id, away)`
-changes the "business" of that player.
+* `sys.changeAway(player_id, bool)`
+changes the idle status of the player. `bool` being true idles, while false unidles.
 * `sys.changeDbAuth(player_name, new_auth)`
 changes the auth of the player in the DB to the new auth. If a player is online effective auth will not change until s/he logs off or changeAuth() called.
 * `sys.changeInfo(player_id, new_info)`
