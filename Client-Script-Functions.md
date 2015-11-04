@@ -308,7 +308,7 @@ Returns true if you are currently in the channel with the specified channel_id, 
 Returns an array of channels you automatically join. Server dependant
 * `client.myChannels()`
 Returns an array of all channels you are currently in. Server dependant
-* `client.channel(channel_id).players()` Returns an array of each player id in the specified channel. To get their names, you would need to loop the array after with client.name(player_id) for each one. Also, you would need to be in the channel or it will return an error.
+* `client.channel(channel_id).players()` Returns an array of each player id in the specified channel. To get their names, you would need to loop the array after with client.name(player_id) for each value. The id values of the array are string typeof and you will need to parseInt loop the values to number so they work with indexOf checking for player_id given by an event. Lastly, you will need to be in the channel or it will return an error.
 
 ### Qt
 **Note**: These are provided by Qt and version dependent. They may change at any time.
