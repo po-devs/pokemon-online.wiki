@@ -27,3 +27,4 @@ The current, non-deprecated functions all start with a new argument `filename` w
 Functions that for some reason already exist under another name.
 * `sys.getServerPlugins()`
 * `sys.addPlugin(const QString &path)`
+* `sys.stopTimer(timerID)`
