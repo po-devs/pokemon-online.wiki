@@ -39,7 +39,7 @@ These events have a beforeEvent and afterEvent version.
 * `ChannelDestroyed(channel_id)`
 
 ### Battle
-In these events `clauses` is an integer between 0 and 511 depending on what clauses are enabled
+In these events `clauses` is an integer between 0 and 1023 depending on what clauses are enabled
 
 ```
 SleepClause = 1 (1 << 0) 0b-0001
@@ -51,6 +51,7 @@ NoTimeOut = 32 (1 << 5) 0b-0010-0000
 SpeciesClause = 64 (1 << 6) 0b-0100-0000
 RearrangeTeams = 128 (1 << 7) 0b-1000-0000
 SelfKO = 256 (1 << 8) 0b-0001-0000-0000
+InvertedBattle = 512 (1 << 9) 0b-0010-0000-0000
 ```
 
 * `BattleMatchup(source, target, clauses, rated, mode,team1, team2)` When a battle using findBattle is decided. Stop the event if you don't want the matchup.
@@ -64,6 +65,6 @@ SelfKO = 256 (1 << 8) 0b-0001-0000-0000
 * `ChangeTeam(source)` When a player changes teams.
 * `ChangeTier(source, team, oldtier, newtier)` When a player changes tiers. Stoppable(?) event.
 * `PlayerAway(source, away)` When a player goes or comes back from away. away is set to true or false, depending on if the players goes away or not.
-* `PlayerBan(source, dest)` When player source bans dest
-* `PlayerKick(source, dest)` When player source kicks dest
+* `PlayerBan(source, dest)` When player source bans dest via control panel
+* `PlayerKick(source, dest)` When player source kicks dest via control panel
 * `PlayerRegister(playerID)` When a player registers
