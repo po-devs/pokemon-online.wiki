@@ -190,7 +190,7 @@ returns the cookie that was set for that player.
 * `sys.removeCookie(player_id)`
 removes the cookie that was set for that player.
 * `sys.uniqueId(player_id)`
-returns a hash based on the MAC address or Android ID of that player's device.
+returns an object that contains a hash based on the MAC address or Android ID of that player's device (in the key 'id'), and whether that hash is unique or not (in the key 'isUnique').
 * `sys.sendNetworkCommand(player_id, command_id)`
 sends the command with id `command_id` to that player.
 * `sys.updatePlayer(player_id)`
