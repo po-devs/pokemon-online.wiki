@@ -44,12 +44,14 @@ Converts a color (such as "red") into a hexadecimal color.
 Returns an inputted string with click-able hash tag channel links that are to be used with client.printHtml(html) or client.printChannelMessage(message, channelId, html) with html true. Handy if you're re-formatting messages to html that lose the click ability due to it.
 
 ###  File I/O
-* `sys.writeToFile(filename, content)`
+* `sys.writeToFile(fileName, content)`
 Writes ```content``` to the file at ```filename```. Will remove any existing content.
 * `sys.appendToFile(filename, content)`
 Appends ```content``` to the end of the file at ```filname```.
-* `sys.getFileContent(filename)`
+* `sys.getFileContent(fileName)`
 Returns the content of the file at ```filename```.
+* `sys.fileExists(fileOrFolderName)`
+Returns a bool if a file or folder exists inside the PO application folder. Example: sys.fileExists("example_file.txt"), sys.fileExists("exmaple_folder"), sys.fileExists("folder/example_file_in_folder.txt").
 * `sys.saveVal(key, value)`
 Stores ```value``` to the data.ini file with ```key```.
 * `sys.getVal(key)`
