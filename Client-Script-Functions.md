@@ -48,7 +48,7 @@ Returns an inputted string with click-able hash tag channel links that are to be
 Writes ```content``` to the file at ```filename```. Will remove any existing content.
 * `sys.appendToFile(filename, content)`
 Appends ```content``` to the end of the file at ```filname```.
-* `sys.readFile(filename)`
+* `sys.getFileContent(filename)`
 Returns the content of the file at ```filename```.
 * `sys.saveVal(key, value)`
 Stores ```value``` to the data.ini file with ```key```.
