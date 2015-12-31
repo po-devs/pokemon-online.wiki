@@ -77,7 +77,7 @@ Deletes empty directory `name`
 * `sys.cwd() // also sys.getCurrentDir()`
 Returns the absolute path for the directory the client is saved in (current working directory)
 * `sys.filesForDirectory(dir)`
-Return an array of files that are located in `dir`
+Return an array of files that are located in `dir`. Note: `\` returns an undefined, use `/` in `dir`.
 * `sys.dirsForDirectory(dir)`
 Return an array of directories that are located in `dir`
 
