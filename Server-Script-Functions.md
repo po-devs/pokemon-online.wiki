@@ -515,7 +515,7 @@ forces a player to join a channel. Will bypass the 7 channels limit. It should b
 
 ###  Battles
 
-* `sys.forceBattle(player_id_1, player_id_2, clauses, mode, is_rated)`
+* `sys.forceBattle(player_id_1, player_id_2, team_1, team_2, clauses, mode, is_rated)`
 will force battle between 2 players. `clauses` is an integer between 1 and 511 (look at the server events page under the section "Battles" for more information). `mode` is 0 for Singles, 1 for Doubles and 2 for Triples. `ìs_rated` is either true or false whether the battle is rated (for ladder) or not. 
 * `sys.battlingIds()`
 Returns an array of active battle IDs
