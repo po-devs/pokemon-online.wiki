@@ -95,9 +95,9 @@ Returns a [Network](Client-Scripts%3A-Network-object) object with additional fun
 
 ### Messages
 * `client.printLine(line)`
-Prints the text specified in all channels.
+Prints the text specified in all channels. Channel tabs don't turn green also.
 * `client.printHtml(html)`
-Prints the html text specified.
+Prints the html text specified in all channels. Channel tabs don't turn green also.
 * `client.printChannelMessage(message, channelId, html)`
 Prints a message in the specified channel. HTML is optional. Be aware that this function calls the ChannelMessage event. Wrong use of both (the event and the function) combined can lead to infinite loops which will make your client crash!
 * `client.sendText()`
