@@ -4,7 +4,7 @@
 * `timerID = sys.setTimer(call, time, repeats)`
 Calls the code in ```call``` after ```time``` milliseconds. If ```repeats``` is true then this call repeats itself until unset. Gives a ```timerID``` that can be used to unset the timer.
 * `sys.unsetTimer(timerID)`
-Cancels a timer function
+Cancels a timer function. If this is placed inside a `sys.setTimer()` function, make sure it's the last action inside else it will crash your client.
 * `sys.unsetAllTimers()`
 Cancels all timers. Good for dealing with buggy scripts sometimes.
 * `sys.sha1(toHash)` returns the sha1 hash of the string
