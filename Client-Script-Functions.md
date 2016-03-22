@@ -41,7 +41,13 @@ Returns a boolean if the input is a valid color name or hex color. (e.g. #FF0000
 * `sys.hexColor(color)`
 Converts a color (such as "red") into a hexadecimal color.
 * `client.channel(channelId).addChannelLinks(string)`
-Returns an inputted string with click-able hash tag channel links that are to be used with client.printHtml(html) or client.printChannelMessage(message, channelId, html) with html true. Handy if you're re-formatting messages to html that lose the click ability due to it.
+Returns a string with click-able hash channel links. Use this when messages lose their links on client.printHtml(html) or client.printChannelMessage(message, channelId, html) with html true. This is sadly a badly coded function since you're required to be in the `channelId`. Use something like this if you can't be positive for it:
+
+```
+function addChannelLinks(string) {
+    return client.channel(client.channelId(client.myChannels()[0])).addChannelLinks(string);
+}
+```
 
 ###  File I/O
 * `sys.writeToFile(fileName, content)`
