@@ -22,17 +22,17 @@ Triggers during a status notification. `spot` is the user receiving the status, 
 * `onTierNotification(tier)`
 Triggers when the notification is shown at the start of battle. `tier` is a string of the name of the tier being played. This is the only event that catches the tier name.
 
-### Event Perimeter Index and Explanations
-This index explains all the perimeters you'll find in these events.
+### Event Parameter Index and Explanations
+This index explains all the parameters you'll find in these events.
 * `result`
-This provides an int of 0 if someone forfeits. 1 if either they win, lose or run out of time. 2 if it's a tie. Only `onBattleEnd(result, winner)` can obtain this perimeter.
+This provides an int of 0 if someone forfeits. 1 if either they win, lose or run out of time. 2 if it's a tie. Only `onBattleEnd(result, winner)` can obtain this parameter.
 * `spot`
 This provides an int of 1 of 3 from the player's pokemon team position when the event is called. 0, 2, 4 is the user's 3 sides. 1, 3, 5 is the opponent's 3 sides. `battle.me` for 0 and `battle.opp` for 1 can be used for checking this but won't detect double or triple modes.
 * `status`
 This provides an int of the status event being triggered. The values are: 1 Paralysed, 2 Sleep, 3 Frozen, 4 Burn, 5 Normal/Badly Poisoned, 6 Confused. From my tests, there is no detection for: Infatuation, Perish Song.
 * `tier`
-This provides a string of the tier name being played. Only `onTierNotification(tier)` can obtain this perimeter.
+This provides a string of the tier name being played. Only `onTierNotification(tier)` can obtain this parameter.
 * `turn`
-This provides an int of the turn counter. Only `onBeginTurn(turn)` can obtain this perimeter.
+This provides an int of the turn counter. Only `onBeginTurn(turn)` can obtain this parameter.
 * `winner`
-This provides an int of 0 or 1 with 0 being the the user who requested the challenge while 1 is the opponent. Use `battle.me` to check. Only `onBattleEnd(result, winner)` can obtain this perimeter.
+This provides an int of 0 or 1 with 0 being the the user who requested the challenge while 1 is the opponent. Use `battle.me` to check. Only `onBattleEnd(result, winner)` can obtain this parameter.
